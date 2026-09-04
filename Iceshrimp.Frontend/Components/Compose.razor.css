@@ -188,7 +188,7 @@ input[type="number"] {
 @media screen and (width < 600px) {
     .compose {
         max-width: unset;
-        min-height: 100vh;
+        min-height: 100dvh;
         padding-top: 0;
         border: none;
         border-radius: 0;
