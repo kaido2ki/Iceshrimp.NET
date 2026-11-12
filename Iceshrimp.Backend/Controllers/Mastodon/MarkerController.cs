@@ -67,12 +67,11 @@ public class MarkerController(DatabaseContext db) : ControllerBase
 					marker.Version++;
 				}
 
-				if (type == Marker.MarkerType.Notifications)
-					marker.Position = item.Value.LastReadId.Where(char.IsAsciiDigit).ToString() ?? "0";
-				else
-					marker.Position = item.Value.LastReadId;
+				if (type == Marker.MarkerType.Notifications && !item.Value.LastReadId.All(char.IsAsciiDigit))
+					throw GracefulException.UnprocessableEntity("Notifications marker cannot have a non-numeric id");
 				
 				marker.LastUpdatedAt = DateTime.UtcNow;
+				marker.Position = item.Value.LastReadId;
 			}
 
 			await db.SaveChangesAsync();
