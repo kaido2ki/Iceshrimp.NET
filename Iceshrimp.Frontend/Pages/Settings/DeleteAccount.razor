@@ -92,7 +92,7 @@
         try
         {
             var userId = Session.Current!.Id;
-            await Api.Settings.DeleteAccountAsync(new DeleteAccountRequest
+            await Api.Misc.DeleteAccountAsync(new DeleteAccountRequest
             {
                 Password      = DeleteAccountForm.Password,
                 TwoFactorCode = DeleteAccountForm.TwoFactorCode
