@@ -1,0 +1,111 @@
+@page "/settings/account/delete"
+@using Iceshrimp.Frontend.Core.Services
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Sections
+@using Iceshrimp.Assets.PhosphorIcons
+@using Iceshrimp.Frontend.Core.Miscellaneous
+@using Iceshrimp.Shared.Schemas.Web
+@using Iceshrimp.Frontend.Components
+
+@attribute [Authorize]
+@layout SettingsLayout
+@inject ApiService                     Api;
+@inject GlobalComponentSvc             Global;
+@inject SessionService                 Session;
+@inject NavigationManager              Nav;
+@inject ILogger<Profile>               Logger;
+@inject IStringLocalizer<Localization> Loc;
+@inject JsService                      Js;
+
+<HeadTitle Text="@Loc[L.Settings_Account_Delete]"/>
+<SectionContent SectionName="top-bar-icon">
+    <a class="action mobile-back" href="/settings/account">
+        <Icon Name="Icons.ArrowLeft"/>
+    </a>
+    <Icon Name="Icons.UserCircleGear"/>
+</SectionContent>
+<SectionContent SectionName="top-bar">
+    @Loc[L.Settings_Account_Delete]
+</SectionContent>
+
+@if (State is State.Loaded)
+{
+    <div class="body">
+        <section>
+            <h1>@Loc[L.Settings_Account_Delete]</h1>
+            
+            <p>Before proceeding, please read carefully:</p>
+            
+            <ul>
+                <li class="account-deletion-warnings">You will not be able to restore or reactivate your account.</li>
+                <li class="account-deletion-warnings">Your username will be unavailable in the future.</li>
+                <li class="account-deletion-warnings">Your posts and all other data will be permanently removed.</li>
+            </ul>
+            
+            <p>Enter your username to confirm:</p>
+            <input type="text" class="input" @bind="Username" @bind:event="oninput" placeholder="@Loc[L.User_Username]" autofocus/>
+            
+            <p>Enter your password to confirm:</p>
+            <input type="text" class="input" @bind="DeleteAccountForm.Password" @bind:event="oninput" placeholder="@Loc[L.Auth_Password]" autofocus/>
+            
+            @if (SettingsForm.TwoFactorEnrolled)
+            {
+                <p>Enter your TOTP to confirm:</p>
+                <input type="text" class="input" @bind="DeleteAccountForm.TwoFactorCode" @bind:event="oninput" placeholder="@Loc[L.Settings_Account_2fa_CodePlaceholder]" autofocus/>
+            }
+            
+            <button class="button danger" @onclick="DeleteAccountMenu"
+                    disabled="@(string.IsNullOrWhiteSpace(DeleteAccountForm.Password)
+                              || Username != Session.Current?.Username
+                              || (SettingsForm.TwoFactorEnrolled && string.IsNullOrWhiteSpace(DeleteAccountForm.TwoFactorCode)))"
+                    >@Loc[L.Settings_Account_Delete]</button>
+        </section>
+    </div>
+}
+
+@code {
+    private UserSettingsResponse SettingsForm      { get; set; } = null!;
+    private State                State             { get; set; } = State.Loading;
+    private string               Username          { get; set; } = "";
+    private DeleteAccountRequest DeleteAccountForm { get; set; } = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        SettingsForm       = await Api.Settings.GetSettingsAsync();
+
+        DeleteAccountForm = new DeleteAccountRequest { Password = "", TwoFactorCode = "" };
+        State             = State.Loaded;
+        
+        Console.WriteLine(Session.Current?.Username);
+    }
+
+    private async Task DeleteAccountMenu()
+    {
+        await Global.ConfirmDialog?.Confirm(new EventCallback<bool>(this, DeleteAccountAsync), Loc[L.Settings_Account_ReallyDelete], Icons.Warning, buttonText: Loc[L.Common_Delete])!;
+    }
+    
+    private async Task DeleteAccountAsync(bool delete)
+    {
+        if (!delete) return;
+        if (string.IsNullOrWhiteSpace(DeleteAccountForm.Password)) return;
+
+        try
+        {
+            var userId = Session.Current!.Id;
+            await Api.Settings.DeleteAccountAsync(new DeleteAccountRequest
+            {
+                Password      = DeleteAccountForm.Password,
+                TwoFactorCode = DeleteAccountForm.TwoFactorCode
+            });
+            await Task.Delay(1000);
+            Session.EndSession();
+            Session.DeleteUser(userId);
+            Nav.NavigateTo("/login");
+            Nav.Refresh();
+        }
+        catch (ApiException e)
+        {
+            await Global.NoticeDialog?.DisplayApiError(e)!;
+        }
+    }
+}

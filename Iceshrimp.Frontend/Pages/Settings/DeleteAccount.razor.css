@@ -1,0 +1,4 @@
+.account-deletion-warnings {
+    list-style-type: circle;
+    color: var(--danger-color);
+}

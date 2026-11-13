@@ -11,7 +11,6 @@
 @layout SettingsLayout
 @inject ApiService                     Api;
 @inject GlobalComponentSvc             Global;
-@inject SessionService                 Session;
 @inject NavigationManager              Nav;
 @inject ILogger<Profile>               Logger;
 @inject IStringLocalizer<Localization> Loc;
@@ -169,19 +168,7 @@
         </dialog>
         
         <h1>@Loc[L.Settings_Account_Delete]</h1>
-        <button class="button danger" @onclick="DeleteAccountMenu">@Loc[L.Settings_Account_Delete]</button>
-        
-        <dialog closedby="none" class="modal" @ref="DeleteAccountDialog">
-            <div class="dialog-header">@Loc[L.Settings_Account_Delete]</div>
-            <input type="text" class="input" @bind="DeleteAccountForm.Password" @bind:event="oninput" placeholder="@Loc[L.Auth_Password]" autofocus/>
-            <input type="text" class="input" @bind="DeleteAccountForm.TwoFactorCode" @bind:event="oninput" placeholder="@Loc[L.Settings_Account_2fa_CodePlaceholder]" autofocus/>
-
-            <div class="dialog-footer button-group">
-                <button class="button primary-button" @onclick="DeleteAccount" autofocus
-                        disabled="@(string.IsNullOrWhiteSpace(DeleteAccountForm.Password))">@(Loc[L.Common_Delete])</button>
-                <button class="button" @onclick="() => CloseDialog(DeleteAccountDialog)">@Loc[L.Dialog_Cancel]</button>
-            </div>
-        </dialog>
+        <button class="button danger" @onclick="NavigateToDeleteAccount">@Loc[L.Settings_Account_Delete]</button>
     </div>
 }
 
@@ -322,27 +309,9 @@
         await Js.ShowDialogAsync(DeleteAccountDialog);
     }
     
-    private async Task DeleteAccount()
+    private void NavigateToDeleteAccount()
     {
-        if (string.IsNullOrWhiteSpace(DeleteAccountForm.Password)) return;
-
-        try
-        {
-            var userId = Session.Current!.Id;
-            await Api.Settings.DeleteAccountAsync(new DeleteAccountRequest
-            {
-                Password      = DeleteAccountForm.Password,
-                TwoFactorCode = DeleteAccountForm.TwoFactorCode
-            });
-            await Task.Delay(1000);
-            Session.EndSession();
-            Session.DeleteUser(userId);
-            Nav.NavigateTo("/login");
-        }
-        catch (ApiException e)
-        {
-            await Global.NoticeDialog?.DisplayApiError(e)!;
-        }
+        Nav.NavigateTo("/settings/account/delete");
     }
 
     private async Task CloseDialog(ElementReference dialog)

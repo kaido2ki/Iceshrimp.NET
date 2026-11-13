@@ -1383,6 +1383,12 @@ namespace Iceshrimp.Frontend.Localization {
             }
         }
         
+        internal static string Settings_Account_ReallyDelete {
+            get {
+                return ResourceManager.GetString("Settings_Account_ReallyDelete", resourceCulture);
+            }
+        }
+        
         internal static string Common_Url {
             get {
                 return ResourceManager.GetString("Common_Url", resourceCulture);

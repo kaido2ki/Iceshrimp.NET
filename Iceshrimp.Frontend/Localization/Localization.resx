@@ -688,6 +688,9 @@
     <data name="Settings_Account_Delete" xml:space="preserve">
         <value>Delete account</value>
     </data>
+    <data name="Settings_Account_ReallyDelete" xml:space="preserve">
+        <value>Are you sure you want to delete your account?</value>
+    </data>
     <data name="Common_Url" xml:space="preserve">
         <value>URL</value>
     </data>
