@@ -32,3 +32,10 @@ public class TwoFactorRequest
 	/// </summary>
 	public required string Code { get; set; }
 }
+
+public class DeleteAccountRequest
+{
+	
+	public required string  Password      { get; set; }
+	public          string? TwoFactorCode { get; set; }
+}
