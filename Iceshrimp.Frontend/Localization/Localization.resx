@@ -685,6 +685,9 @@
     <data name="Settings_Account_2fa_Secret" xml:space="preserve">
         <value>Secret</value>
     </data>
+    <data name="Settings_Account_Delete" xml:space="preserve">
+        <value>Delete account</value>
+    </data>
     <data name="Common_Url" xml:space="preserve">
         <value>URL</value>
     </data>
