@@ -14,7 +14,4 @@ internal class MiscControllerModel(ApiClient api)
 
 	public Task<StatusResponse?> GetStatusAsync() =>
 		api.CallNullableAsync<StatusResponse>(HttpMethod.Get, "/misc/status");
-	
-	public Task DeleteAccountAsync(DeleteAccountRequest request) =>
-		api.CallAsync(HttpMethod.Delete, "misc/delete_account", data: request);
 }

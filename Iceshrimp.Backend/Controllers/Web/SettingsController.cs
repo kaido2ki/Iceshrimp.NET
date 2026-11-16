@@ -34,6 +34,7 @@ namespace Iceshrimp.Backend.Controllers.Web;
 public class SettingsController(
 	DatabaseContext db,
 	DriveService driveSvc,
+	UserService userSvc,
 	ImportExportService importExportSvc,
 	UserRenderer userRenderer,
 	MetaService meta,
@@ -472,6 +473,36 @@ public class SettingsController(
 		await importExportSvc.ImportMutingAsync(user, fqns);
 
 		return Accepted();
+	}
+	
+	/// <summary>
+	/// Delete your account
+	/// </summary>
+	/// <remarks>
+	/// <para><b>This action cannot be undone.</b></para>
+	/// </remarks>
+	[HttpDelete("delete_account")]
+	[ProducesResults(HttpStatusCode.OK, HttpStatusCode.BadRequest)]
+	public async Task DeleteAccount(DeleteAccountRequest request)
+	{
+		var user = HttpContext.GetUserOrFail();
+		
+		if (user.UserSettings?.Password == null)
+			throw GracefulException.Forbidden("Invalid password");
+		if (!AuthHelpers.ComparePassword(request.Password, user.UserSettings.Password))
+			throw GracefulException.Forbidden("Invalid password");
+		
+		if (user.UserSettings.TwoFactorEnabled)
+		{
+			if (user.UserSettings.TwoFactorSecret is not { } secret)
+				throw new Exception("2FA is enabled but no secret is known");
+			if (request.TwoFactorCode is not { Length: 6 } totp)
+				throw GracefulException.Forbidden("Missing or invalid TOTP code");
+			if (!TotpHelper.Validate(secret, totp))
+				throw GracefulException.Forbidden("Invalid TOTP code");
+		}
+
+		await userSvc.DeleteUserAsync(user);
 	}
 
 	private async Task<UserSettings> GetOrInitUserSettings()

@@ -31,8 +31,7 @@ namespace Iceshrimp.Backend.Controllers.Web;
 public class MiscController(
 	DatabaseContext db,
 	NoteRenderer noteRenderer,
-	BiteService biteSvc,
-	UserService userSvc
+	BiteService biteSvc
 ) : ControllerBase
 {
 	/// <summary>
@@ -105,29 +104,5 @@ public class MiscController(
 		var unreadNotifications = await db.Notifications.AnyAsync(p => p.Notifiee == user && !p.IsRead);
 
 		return new StatusResponse { UnreadAnnouncements = unreadAnnouncements, UnreadNotifications = unreadNotifications };
-	}
-	
-	[HttpDelete("delete_account")]
-	[ProducesResults(HttpStatusCode.OK, HttpStatusCode.BadRequest)]
-	public async Task DeleteAccount(DeleteAccountRequest request)
-	{
-		var user = HttpContext.GetUserOrFail();
-		
-		if (user.UserSettings?.Password == null)
-			throw GracefulException.Forbidden("Invalid password");
-		if (!AuthHelpers.ComparePassword(request.Password, user.UserSettings.Password))
-			throw GracefulException.Forbidden("Invalid password");
-		
-		if (user.UserSettings.TwoFactorEnabled)
-		{
-			if (user.UserSettings.TwoFactorSecret is not { } secret)
-				throw new Exception("2FA is enabled but no secret is known");
-			if (request.TwoFactorCode is not { Length: 6 } totp)
-				throw GracefulException.Forbidden("Missing or invalid TOTP code");
-			if (!TotpHelper.Validate(secret, totp))
-				throw GracefulException.Forbidden("Invalid TOTP code");
-		}
-
-		await userSvc.DeleteUserAsync(user);
 	}
 }

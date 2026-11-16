@@ -21,6 +21,9 @@ internal class SettingsControllerModel(ApiClient api)
 
 	public Task DisableTwoFactorAsync(TwoFactorRequest request) =>
 		api.CallAsync(HttpMethod.Post, "settings/2fa/disable", data: request);
+	
+	public Task DeleteAccountAsync(DeleteAccountRequest request) =>
+		api.CallAsync(HttpMethod.Delete, "settings/delete_account", data: request);
 
 	public Task<List<UserResponse>> GetBlockingAsync(PaginationQuery pq) =>
 		api.CallAsync<List<UserResponse>>(HttpMethod.Get, "settings/blocking", pq);
