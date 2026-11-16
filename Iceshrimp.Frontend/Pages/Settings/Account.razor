@@ -167,8 +167,8 @@
             }
         </dialog>
         
-        <h1>@Loc[L.Settings_Account_Delete]</h1>
-        <button class="button danger" @onclick="NavigateToDeleteAccount">@Loc[L.Settings_Account_Delete]</button>
+        <h1>@Loc[L.Settings_DeleteAccount]</h1>
+        <button class="button danger" @onclick="NavigateToDeleteAccount">@Loc[L.Settings_DeleteAccount]</button>
     </div>
 }
 
@@ -302,11 +302,6 @@
             Logger.LogError(e, "2FA enrollment failed");
             TwoFactorButton.State = StateButton.StateEnum.Failed;
         }
-    }
-
-    private async Task DeleteAccountMenu()
-    {
-        await Js.ShowDialogAsync(DeleteAccountDialog);
     }
     
     private void NavigateToDeleteAccount()

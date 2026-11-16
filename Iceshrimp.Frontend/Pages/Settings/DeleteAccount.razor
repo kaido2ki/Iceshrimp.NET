@@ -13,11 +13,9 @@
 @inject GlobalComponentSvc             Global;
 @inject SessionService                 Session;
 @inject NavigationManager              Nav;
-@inject ILogger<Profile>               Logger;
 @inject IStringLocalizer<Localization> Loc;
-@inject JsService                      Js;
 
-<HeadTitle Text="@Loc[L.Settings_Account_Delete]"/>
+<HeadTitle Text="@Loc[L.Settings_DeleteAccount]"/>
 <SectionContent SectionName="top-bar-icon">
     <a class="action mobile-back" href="/settings/account">
         <Icon Name="Icons.ArrowLeft"/>
@@ -25,32 +23,32 @@
     <Icon Name="Icons.UserCircleGear"/>
 </SectionContent>
 <SectionContent SectionName="top-bar">
-    @Loc[L.Settings_Account_Delete]
+    @Loc[L.Settings_DeleteAccount]
 </SectionContent>
 
 @if (State is State.Loaded)
 {
     <div class="body">
         <section>
-            <h1>@Loc[L.Settings_Account_Delete]</h1>
+            <h1>@Loc[L.Settings_DeleteAccount]</h1>
             
-            <p>Before proceeding, please read carefully:</p>
+            <p>@Loc[L.Settings_DeleteAccount_Header]</p>
             
             <ul>
-                <li class="account-deletion-warnings">You will not be able to restore or reactivate your account.</li>
-                <li class="account-deletion-warnings">Your username will be unavailable in the future.</li>
-                <li class="account-deletion-warnings">Your posts and all other data will be permanently removed.</li>
+                <li class="account-deletion-warnings">@Loc[L.Settings_DeleteAccount_Warning_CannotRestore]</li>
+                <li class="account-deletion-warnings">@Loc[L.Settings_DeleteAccount_Warning_UnusableUsername]</li>
+                <li class="account-deletion-warnings">@Loc[L.Settings_DeleteAccount_Warning_DataRemoved]</li>
             </ul>
             
-            <p>Enter your username to confirm:</p>
+            <p>@Loc[L.Settings_DeleteAccount_ConfirmUsername]</p>
             <input type="text" class="input" @bind="Username" @bind:event="oninput" placeholder="@Loc[L.User_Username]" autofocus/>
             
-            <p>Enter your password to confirm:</p>
+            <p>@Loc[L.Settings_DeleteAccount_ConfirmPassword]</p>
             <input type="text" class="input" @bind="DeleteAccountForm.Password" @bind:event="oninput" placeholder="@Loc[L.Auth_Password]" autofocus/>
             
             @if (SettingsForm.TwoFactorEnrolled)
             {
-                <p>Enter your TOTP to confirm:</p>
+                <p>@Loc[L.Settings_DeleteAccount_ConfirmTOTP]</p>
                 <input type="text" class="input" @bind="DeleteAccountForm.TwoFactorCode" @bind:event="oninput" placeholder="@Loc[L.Settings_Account_2fa_CodePlaceholder]" autofocus/>
             }
             
@@ -58,7 +56,7 @@
                     disabled="@(string.IsNullOrWhiteSpace(DeleteAccountForm.Password)
                               || Username != Session.Current?.Username
                               || (SettingsForm.TwoFactorEnrolled && string.IsNullOrWhiteSpace(DeleteAccountForm.TwoFactorCode)))"
-                    >@Loc[L.Settings_Account_Delete]</button>
+                    >@Loc[L.Settings_DeleteAccount]</button>
         </section>
     </div>
 }
@@ -81,7 +79,7 @@
 
     private async Task DeleteAccountMenu()
     {
-        await Global.ConfirmDialog?.Confirm(new EventCallback<bool>(this, DeleteAccountAsync), Loc[L.Settings_Account_ReallyDelete], Icons.Warning, buttonText: Loc[L.Common_Delete])!;
+        await Global.ConfirmDialog?.Confirm(new EventCallback<bool>(this, DeleteAccountAsync), Loc[L.Settings_DeleteAccount_ReallyDelete], Icons.Warning, buttonText: Loc[L.Common_Delete])!;
     }
     
     private async Task DeleteAccountAsync(bool delete)

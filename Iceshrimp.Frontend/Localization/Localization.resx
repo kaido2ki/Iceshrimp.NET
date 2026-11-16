@@ -685,10 +685,10 @@
     <data name="Settings_Account_2fa_Secret" xml:space="preserve">
         <value>Secret</value>
     </data>
-    <data name="Settings_Account_Delete" xml:space="preserve">
+    <data name="Settings_DeleteAccount" xml:space="preserve">
         <value>Delete account</value>
     </data>
-    <data name="Settings_Account_ReallyDelete" xml:space="preserve">
+    <data name="Settings_DeleteAccount_ReallyDelete" xml:space="preserve">
         <value>Are you sure you want to delete your account?</value>
     </data>
     <data name="Common_Url" xml:space="preserve">
@@ -1662,5 +1662,26 @@
     </data>
     <data name="Settings_Blocks_Empty" xml:space="preserve">
         <value>No blocks were found.</value>
+    </data>
+    <data name="Settings_DeleteAccount_Header" xml:space="preserve">
+        <value>Before proceeding, please read carefully:</value>
+    </data>
+    <data name="Settings_DeleteAccount_Warning_CannotRestore" xml:space="preserve">
+        <value>You will not be able to restore or reactivate your account.</value>
+    </data>
+    <data name="Settings_DeleteAccount_Warning_UnusableUsername" xml:space="preserve">
+        <value>Your username will be unavailable in the future.</value>
+    </data>
+    <data name="Settings_DeleteAccount_Warning_DataRemoved" xml:space="preserve">
+        <value>Your posts and all other data will be permanently removed.</value>
+    </data>
+    <data name="Settings_DeleteAccount_ConfirmUsername" xml:space="preserve">
+        <value>Enter your username to confirm:</value>
+    </data>
+    <data name="Settings_DeleteAccount_ConfirmPassword" xml:space="preserve">
+        <value>Enter your password to confirm:</value>
+    </data>
+    <data name="Settings_DeleteAccount_ConfirmTOTP" xml:space="preserve">
+        <value>Enter your TOTP to confirm:</value>
     </data>
 </root>

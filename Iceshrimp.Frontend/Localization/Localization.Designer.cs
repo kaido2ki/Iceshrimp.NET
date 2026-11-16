@@ -1377,15 +1377,15 @@ namespace Iceshrimp.Frontend.Localization {
             }
         }
         
-        internal static string Settings_Account_Delete {
+        internal static string Settings_DeleteAccount {
             get {
-                return ResourceManager.GetString("Settings_Account_Delete", resourceCulture);
+                return ResourceManager.GetString("Settings_DeleteAccount", resourceCulture);
             }
         }
         
-        internal static string Settings_Account_ReallyDelete {
+        internal static string Settings_DeleteAccount_ReallyDelete {
             get {
-                return ResourceManager.GetString("Settings_Account_ReallyDelete", resourceCulture);
+                return ResourceManager.GetString("Settings_DeleteAccount_ReallyDelete", resourceCulture);
             }
         }
         
@@ -3330,6 +3330,48 @@ namespace Iceshrimp.Frontend.Localization {
         internal static string Settings_Blocks_Empty {
             get {
                 return ResourceManager.GetString("Settings_Blocks_Empty", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_Header {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_Header", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_Warning_CannotRestore {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_Warning_CannotRestore", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_Warning_UnusableUsername {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_Warning_UnusableUsername", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_Warning_DataRemoved {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_Warning_DataRemoved", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_ConfirmUsername {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_ConfirmUsername", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_ConfirmPassword {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_ConfirmPassword", resourceCulture);
+            }
+        }
+        
+        internal static string Settings_DeleteAccount_ConfirmTOTP {
+            get {
+                return ResourceManager.GetString("Settings_DeleteAccount_ConfirmTOTP", resourceCulture);
             }
         }
     }
