@@ -168,7 +168,7 @@
         </dialog>
         
         <h1>@Loc[L.Settings_DeleteAccount]</h1>
-        <button class="button danger" @onclick="NavigateToDeleteAccount">@Loc[L.Settings_DeleteAccount]</button>
+        <NavLink href="/settings/account/delete" class="button danger">@Loc[L.Settings_DeleteAccount]</NavLink>
     </div>
 }
 
@@ -302,11 +302,6 @@
             Logger.LogError(e, "2FA enrollment failed");
             TwoFactorButton.State = StateButton.StateEnum.Failed;
         }
-    }
-    
-    private void NavigateToDeleteAccount()
-    {
-        Nav.NavigateTo("/settings/account/delete");
     }
 
     private async Task CloseDialog(ElementReference dialog)
