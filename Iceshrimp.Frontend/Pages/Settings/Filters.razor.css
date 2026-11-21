@@ -44,7 +44,7 @@
 @media screen and (width < 600px) {
     .filter-modal {
         max-width: unset;
-        min-height: 100vh;
+        min-height: 100dvh;
         border: none;
         border-radius: 0;
         text-align: start;

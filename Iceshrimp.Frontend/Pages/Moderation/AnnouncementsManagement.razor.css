@@ -101,7 +101,7 @@
 @media screen and (width < 600px) {
     .compose {
         max-width: unset;
-        min-height: 100vh;
+        min-height: 100dvh;
         border: none;
         border-radius: 0;
         transform: translateY(1rem);
