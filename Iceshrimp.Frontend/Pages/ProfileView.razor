@@ -1,5 +1,6 @@
-@page "/{User}"
-@using System.Text.RegularExpressions
+@* \x40 is '@' *@
+@page "/\x40{Username}"
+@page "/\x40{Username}\x40{Host}"
 @using Iceshrimp.Frontend.Components
 @using Iceshrimp.Frontend.Core.Miscellaneous
 @using Iceshrimp.Frontend.Core.Services
@@ -118,17 +119,17 @@
 }
 
 @code {
-    [Parameter] public string?              User         { get; set; }
-    [Parameter] public string?              Host         { get; set; }
-    private            IJSObjectReference   Module       { get; set; } = null!;
-    private            ElementReference     EndPinnedRef { get; set; }
-    private            UserResponse         UserResponse { get; set; } = null!;
-    private            UserProfileResponse? Profile      { get; set; }
-    private            string?              PinnedMinId  { get; set; }
-    private            string?              MinId        { get; set; }
-    private            List<NoteResponse>   UserPinned   { get; set; } = [];
-    private            List<NoteResponse>   UserNotes    { get; set; } = [];
-    private            State                State        { get; set; }
+    [Parameter] public required string               Username     { get; set; }
+    [Parameter] public          string?              Host         { get; set; }
+    private                     IJSObjectReference   Module       { get; set; } = null!;
+    private                     ElementReference     EndPinnedRef { get; set; }
+    private                     UserResponse         UserResponse { get; set; } = null!;
+    private                     UserProfileResponse? Profile      { get; set; }
+    private                     string?              PinnedMinId  { get; set; }
+    private                     string?              MinId        { get; set; }
+    private                     List<NoteResponse>   UserPinned   { get; set; } = [];
+    private                     List<NoteResponse>   UserNotes    { get; set; } = [];
+    private                     State                State        { get; set; }
 
     private bool _fetchLock;
 
@@ -186,28 +187,17 @@
         State = State.Loading;
         try
         {
-            if (User is null)
+            var userResponse = await Api.Users.LookupUserAsync(Username, Host);
+            if (userResponse is null)
             {
                 Nav.NotFound();
+                return;
             }
-            else
-            {
-                var pattern      = "^@([^@]+)@?(.+)?$";
-                var matches      = Regex.Match(User, pattern);
-                var userResponse = await Api.Users.LookupUserAsync(matches.Groups[1].Value, matches.Groups[2].Value);
-                if (userResponse is null)
-                {
-                    Nav.NotFound();
-                }
-                else
-                {
-                    UserResponse = userResponse;
-                    Profile      = await Api.Users.GetUserProfileAsync(UserResponse.Id);
-                    await GetPinnedNotes(null);
-                    await GetNotes(null);
-                    State = State.Loaded;
-                }
-            }
+            UserResponse = userResponse;
+            Profile      = await Api.Users.GetUserProfileAsync(UserResponse.Id);
+            await GetPinnedNotes(null);
+            await GetNotes(null);
+            State = State.Loaded;
         }
         catch (ApiException)
         {
