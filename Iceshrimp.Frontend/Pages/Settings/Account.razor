@@ -172,6 +172,11 @@
     </div>
 }
 
+@if (State is State.Loading)
+{
+    <div class="loading"><LoadingSpinner Scale="2" /></div>
+}
+
 @code {
     private UserSettingsResponse         SettingsForm        { get; set; } = null!;
     private InstanceResponse             InstanceResponse    { get; set; } = null!;
