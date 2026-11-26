@@ -40,16 +40,22 @@
                 <li class="account-deletion-warnings">@Loc[L.Settings_DeleteAccount_Warning_DataRemoved]</li>
             </ul>
             
-            <p>@Loc[L.Settings_DeleteAccount_ConfirmUsername]</p>
-            <input type="text" class="input" @bind="Username" @bind:event="oninput" placeholder="@Loc[L.User_Username]" autofocus/>
+            <label>
+                @Loc[L.Settings_DeleteAccount_ConfirmUsername]
+                <input type="text" class="input" @bind="Username" @bind:event="oninput" placeholder="@Loc[L.User_Username]"/>
+            </label>
             
-            <p>@Loc[L.Settings_DeleteAccount_ConfirmPassword]</p>
-            <input type="text" class="input" @bind="DeleteAccountForm.Password" @bind:event="oninput" placeholder="@Loc[L.Auth_Password]" autofocus/>
+            <label>
+                @Loc[L.Settings_DeleteAccount_ConfirmPassword]
+                <input type="text" class="input" @bind="DeleteAccountForm.Password" @bind:event="oninput" placeholder="@Loc[L.Auth_Password]"/>
+            </label>
             
             @if (SettingsForm.TwoFactorEnrolled)
             {
-                <p>@Loc[L.Settings_DeleteAccount_ConfirmTOTP]</p>
-                <input type="text" class="input" @bind="DeleteAccountForm.TwoFactorCode" @bind:event="oninput" placeholder="@Loc[L.Settings_Account_2fa_CodePlaceholder]" autofocus/>
+                <label>
+                    @Loc[L.Settings_DeleteAccount_ConfirmTOTP]
+                    <input type="text" class="input" @bind="DeleteAccountForm.TwoFactorCode" @bind:event="oninput" placeholder="@Loc[L.Settings_Account_2fa_CodePlaceholder]"/>
+                </label>
             }
             
             <button class="button danger" @onclick="DeleteAccountMenu"
@@ -60,6 +66,10 @@
         </section>
     </div>
 }
+@if (State is State.Loading)
+{
+    <div class="loading"><LoadingSpinner Scale="2" /></div>
+}
 
 @code {
     private UserSettingsResponse SettingsForm      { get; set; } = null!;
@@ -69,12 +79,9 @@
 
     protected override async Task OnInitializedAsync()
     {
-        SettingsForm       = await Api.Settings.GetSettingsAsync();
-
+        SettingsForm      = await Api.Settings.GetSettingsAsync();
         DeleteAccountForm = new DeleteAccountRequest { Password = "", TwoFactorCode = "" };
         State             = State.Loaded;
-        
-        Console.WriteLine(Session.Current?.Username);
     }
 
     private async Task DeleteAccountMenu()
@@ -95,11 +102,9 @@
                 Password      = DeleteAccountForm.Password,
                 TwoFactorCode = DeleteAccountForm.TwoFactorCode
             });
-            await Task.Delay(1000);
             Session.EndSession();
             Session.DeleteUser(userId);
-            Nav.NavigateTo("/login");
-            Nav.Refresh();
+            Nav.NavigateTo("/login", forceLoad: true);
         }
         catch (ApiException e)
         {
