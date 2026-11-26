@@ -6,7 +6,6 @@ using Iceshrimp.Backend.Controllers.Shared.Schemas;
 using Iceshrimp.Backend.Controllers.Web.Renderers;
 using Iceshrimp.Backend.Core.Database;
 using Iceshrimp.Backend.Core.Extensions;
-using Iceshrimp.Backend.Core.Helpers;
 using Iceshrimp.Backend.Core.Middleware;
 using Iceshrimp.Backend.Core.Services;
 using Iceshrimp.Shared.Schemas.Web;
@@ -28,11 +27,7 @@ namespace Iceshrimp.Backend.Controllers.Web;
 [Route("/api/iceshrimp/misc")]
 [Produces(MediaTypeNames.Application.Json)]
 [EnableCors("iceshrimp")]
-public class MiscController(
-	DatabaseContext db,
-	NoteRenderer noteRenderer,
-	BiteService biteSvc
-) : ControllerBase
+public class MiscController(DatabaseContext db, NoteRenderer noteRenderer, BiteService biteSvc) : ControllerBase
 {
 	/// <summary>
 	/// Bite back
