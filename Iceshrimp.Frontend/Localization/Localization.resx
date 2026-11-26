@@ -1673,7 +1673,7 @@
         <value>Your username will be unavailable in the future.</value>
     </data>
     <data name="Settings_DeleteAccount_Warning_DataRemoved" xml:space="preserve">
-        <value>Your posts and all other data will be permanently removed.</value>
+        <value>Your notes and all other data will be permanently removed.</value>
     </data>
     <data name="Settings_DeleteAccount_ConfirmUsername" xml:space="preserve">
         <value>Enter your username to confirm:</value>
