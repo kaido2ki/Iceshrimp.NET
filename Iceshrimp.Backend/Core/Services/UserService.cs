@@ -1271,8 +1271,8 @@ public class UserService(
 					headLinks.Concat(document.Links)
 					         .Any(a => (a.GetAttribute("rel")?.Contains("me")
 					                    ?? false)
-					                   && a.GetAttribute("href") == profileUrl
-					                   || a.GetAttribute("href") == user.GetUriOrPublicUri(instance.Value));
+					                   && (a.GetAttribute("href") == profileUrl
+					                   || a.GetAttribute("href") == user.GetUriOrPublicUri(instance.Value)));
 			}
 			catch (Exception e)
 			{
