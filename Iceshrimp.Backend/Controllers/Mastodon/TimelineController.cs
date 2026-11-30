@@ -29,7 +29,9 @@ public class TimelineController(DatabaseContext db, NoteRenderer noteRenderer, C
 	[Authorize("read:statuses")]
 	[HttpGet("home")]
 	[ProducesResults(HttpStatusCode.OK)]
-	public async Task<IEnumerable<StatusEntity>> GetHomeTimeline(MastodonPaginationQuery query)
+	public async Task<IEnumerable<StatusEntity>> GetHomeTimeline(
+		MastodonPaginationQuery query, TimelineSchemas.HomeTimelineRequest request
+	)
 	{
 		var user      = HttpContext.GetUserOrFail();
 		var heuristic = await QueryableTimelineExtensions.GetHeuristicAsync(user, db, cache);
@@ -37,6 +39,7 @@ public class TimelineController(DatabaseContext db, NoteRenderer noteRenderer, C
 		               .IncludeCommonProperties()
 		               .FilterByFollowingAndOwn(user, db, heuristic)
 		               .EnsureVisibleFor(user)
+		               .FilterByHomeTimelineRequest(request)
 		               .FilterHidden(user, db, filterHiddenListMembers: true)
 		               .FilterMutedThreads(user, db)
 		               .FilterMutedRenotes(user)

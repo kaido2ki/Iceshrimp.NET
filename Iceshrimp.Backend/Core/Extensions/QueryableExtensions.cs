@@ -601,6 +601,22 @@ public static class QueryableExtensions
 
 	extension(IQueryable<Note> query)
 	{
+		public IQueryable<Note> FilterByHomeTimelineRequest(
+			TimelineSchemas.HomeTimelineRequest request
+		)
+		{
+			if (request.ExcludeDirect)
+				query = query.Where(p => p.Visibility != Note.NoteVisibility.Specified);
+			if (request.ExcludeReblogs)
+				query = query.Where(p => !p.IsPureRenote);
+			if (request.ExcludeQuotes)
+				query = query.Where(p => !p.IsQuote);
+			if (request.ExcludeReplies)
+				query = query.Where(p => (p.Reply == null && p.ReplyUri == null) || p.ReplyUserId == p.UserId);
+
+			return query;
+		}
+
 		public IQueryable<Note> FilterByPublicTimelineRequest(
 			TimelineSchemas.PublicTimelineRequest request, DatabaseContext db
 		)

@@ -4,6 +4,14 @@ namespace Iceshrimp.Backend.Controllers.Mastodon.Schemas;
 
 public abstract class TimelineSchemas
 {
+	public class HomeTimelineRequest
+	{
+		[FromQuery(Name = "exclude_direct")]  public bool ExcludeDirect  { get; set; } = false;
+		[FromQuery(Name = "exclude_reblogs")] public bool ExcludeReblogs { get; set; } = false;
+		[FromQuery(Name = "exclude_quotes")]  public bool ExcludeQuotes  { get; set; } = false;
+		[FromQuery(Name = "exclude_replies")] public bool ExcludeReplies { get; set; } = false;
+	}
+
 	public class PublicTimelineRequest
 	{
 		[FromQuery(Name = "local")]      public bool OnlyLocal  { get; set; } = false;
