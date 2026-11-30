@@ -146,6 +146,17 @@ public class UserRenderer(
 					: user.IsModerator
 						? UserRole.Moderator()
 						: new UserRole()
+				: null,
+			State = user == localUser
+				? new AccountState
+				{
+					//FIXME: this is a stub until we have account approvals/emails implemented
+					Functional = true,
+					Confirmed  = true,
+					Approved   = true,
+					Error      = null,
+					ErrorCode  = null
+				}
 				: null
 		};
 

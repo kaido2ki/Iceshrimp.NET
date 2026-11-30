@@ -37,6 +37,7 @@ public class AccountEntity : IIdentifiable
 	[J("bite_controls")]       public required BiteControl            BiteControls       { get; set; }
 	[J("can_bite")]            public required bool                   CanBite            { get; set; }
 	[J("role")]                public          UserRole?              Role               { get; set; }
+	[J("state")]               public          AccountState?          State              { get; set; }
 
 	[J("avatar_description")] public required string AvatarDescription { get; set; }
 	[J("header_description")] public required string HeaderDescription { get; set; }
@@ -61,6 +62,15 @@ public class AccountSource
 	[J("fields")]                public required List<Field>  Fields             { get; set; }
 	[J("attribution_domains")]   public required List<string> AttributionDomains { get; set; }
 	[J("follow_requests_count")] public required int          FollowRequestCount { get; set; }
+}
+
+public class AccountState
+{
+	[J("functional")] public required bool    Functional { get; set; }
+	[J("confirmed")]  public required bool    Confirmed  { get; set; }
+	[J("approved")]   public required bool    Approved   { get; set; }
+	[J("error")]      public          string? Error      { get; set; }
+	[J("error_code")] public          string? ErrorCode  { get; set; }
 }
 
 public enum BiteControl
