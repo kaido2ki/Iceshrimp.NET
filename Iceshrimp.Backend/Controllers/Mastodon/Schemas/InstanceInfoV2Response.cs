@@ -7,6 +7,7 @@ namespace Iceshrimp.Backend.Controllers.Mastodon.Schemas;
 
 public class InstanceInfoV2Response(
 	Config config,
+	string vapidKey,
 	string? instanceName,
 	string? instanceDescription,
 	string? adminContact
@@ -23,7 +24,7 @@ public class InstanceInfoV2Response(
 
 	[J("contact")]       public InstanceContact         Contact       => new(adminContact);
 	[J("registrations")] public InstanceRegistrations   Registrations => new(config.Security);
-	[J("configuration")] public InstanceConfigurationV2 Configuration => new(config.Instance);
+	[J("configuration")] public InstanceConfigurationV2 Configuration => new(config.Instance, vapidKey);
 	[J("api_versions")]  public InstanceApiVersions     ApiVersions   => new();
 
 	[J("usage")] public required InstanceUsage Usage { get; set; }
@@ -47,7 +48,7 @@ public class InstanceApiVersions
 	[J("chuckya")]                        public ushort Chuckya         { get; set; } = 5;
 }
 
-public class InstanceConfigurationV2(Config.InstanceSection config)
+public class InstanceConfigurationV2(Config.InstanceSection config, string vapidKey)
 {
 	[J("accounts")]          public InstanceAccountsConfiguration        Accounts        => new(config.CharacterLimit);
 	[J("statuses")]          public InstanceStatusesConfiguration        Statuses        => new(config.CharacterLimit);
@@ -57,6 +58,7 @@ public class InstanceConfigurationV2(Config.InstanceSection config)
 	[J("gif_search")]        public InstanceGifSearchConfiguration       GifSearch       => new();
 	[J("urls")]              public InstanceUrlsV2                       Urls            => new(config);
 	[J("timelines_access")]  public InstanceTimelinesAccessConfiguration TimelinesAccess => new();
+	[J("vapid")]             public InstanceVapidConfiguration           Vapid           => new(vapidKey);
 }
 
 public class InstanceUrlsV2(Config.InstanceSection config)
@@ -119,4 +121,9 @@ public class InstanceTimelineAccessConfiguration(string access)
 	[J("local")]  public string InstanceTimelineAccessLocal  => access;
 	[J("bubble")] public string InstanceTimelineAccessBubble => access;
 	[J("remote")] public string InstanceTimelineAccessRemote => access;
+}
+
+public class InstanceVapidConfiguration(string publicKey)
+{
+	[J("public_key")] public string PublicKey => publicKey;
 }

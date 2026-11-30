@@ -87,6 +87,8 @@ public class InstanceController(
 					InstanceIcon($"https://{config.Value.Instance.WebDomain}/_content/Iceshrimp.Assets.Branding/512.png",
 					             512, 512)
 			];
+		
+		var vapidKey = await meta.GetAsync(MetaEntity.VapidPublicKey);
 
 		// Mastodon expects an instance thumbnail, the mail wordmark isn't ideal but it's the closest thing ww have for a fallback
 		var banner = await db.DriveFiles.Where(p => p.Id == bannerId)
@@ -96,7 +98,7 @@ public class InstanceController(
 			             InstanceThumbnail($"https://{config.Value.Instance.WebDomain}/_content/Iceshrimp.Assets.Branding/mail-wordmark.png",
 			                               null);
 
-		return new InstanceInfoV2Response(config.Value, instanceName, instanceDescription, adminContact)
+		return new InstanceInfoV2Response(config.Value, vapidKey, instanceName, instanceDescription, adminContact)
 		{
 			Usage = new InstanceUsage { Users = new InstanceUsersUsage { ActiveMonth = activeMonth } },
 			Rules = await GetRules(),
