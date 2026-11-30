@@ -142,10 +142,10 @@ public class UserRenderer(
 			CanBite = canBite,
 			Role = user == localUser
 				? user.IsAdmin
-					? UserRole.Admin()
+					? AccountRole.Admin()
 					: user.IsModerator
-						? UserRole.Moderator()
-						: new UserRole()
+						? AccountRole.Moderator()
+						: new AccountRole()
 				: null,
 			State = user == localUser
 				? new AccountState

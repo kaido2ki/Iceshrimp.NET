@@ -36,7 +36,7 @@ public class AccountEntity : IIdentifiable
 	[J("akkoma")]              public required AkkomaUserExtensions?  Akkoma             { get; set; }
 	[J("bite_controls")]       public required BiteControl            BiteControls       { get; set; }
 	[J("can_bite")]            public required bool                   CanBite            { get; set; }
-	[J("role")]                public          UserRole?              Role               { get; set; }
+	[J("role")]                public          AccountRole?           Role               { get; set; }
 	[J("state")]               public          AccountState?          State              { get; set; }
 
 	[J("avatar_description")] public required string AvatarDescription { get; set; }
@@ -80,7 +80,7 @@ public enum BiteControl
 	None
 }
 
-public class UserRole
+public class AccountRole
 {
 	[J("id")]          public string Id          { get; set; } = "user";
 	[J("name")]        public string Name        { get; set; } = "user";
@@ -88,9 +88,9 @@ public class UserRole
 	[J("highlighted")] public bool   Highlighted { get; set; } = false;
 	[J("permissions")] public int    Permissions { get; set; } = 0;
 
-	public static UserRole Moderator()
+	public static AccountRole Moderator()
 	{
-		return new UserRole
+		return new AccountRole
 		{
 			Id          = "moderator",
 			Name        = "moderator",
@@ -98,9 +98,9 @@ public class UserRole
 		};
 	}
 
-	public static UserRole Admin()
+	public static AccountRole Admin()
 	{
-		return new UserRole
+		return new AccountRole
 		{
 			Id          = "admin",
 			Name        = "admin",
