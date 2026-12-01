@@ -54,7 +54,8 @@ public static class LdHelpers
 		],
 
 		// separated for readability
-		RemoveUnusedInlineContextProperties = true
+		RemoveUnusedInlineContextProperties = true,
+		SafeMode = true
 	};
 
 	public static readonly JsonSerializerSettings JsonSerializerSettings = new()
@@ -132,19 +133,19 @@ public static class LdHelpers
 
 	public static JObject Compact(this ASObject obj)
 	{
-		return Compact((object)obj) ?? throw new Exception("Failed to compact JSON-LD paylaod");
+		return Compact((object)obj) ?? throw new Exception("Failed to compact JSON-LD payload");
 	}
 
 	public static JObject Compact(object obj)
 	{
 		return Compact(JToken.FromObject(obj, JsonSerializer)) ??
-		       throw new Exception("Failed to compact JSON-LD paylaod");
+		       throw new Exception("Failed to compact JSON-LD payload");
 	}
 
 	public static JArray Expand(object obj)
 	{
 		return Expand(JToken.FromObject(obj, JsonSerializer)) ??
-		       throw new Exception("Failed to expand JSON-LD paylaod");
+		       throw new Exception("Failed to expand JSON-LD payload");
 	}
 
 	public static JObject Compact(JToken? json)
@@ -163,11 +164,11 @@ public static class LdHelpers
 
 	public static string Canonicalize(JArray json)
 	{
-		return JsonLdProcessor.Canonicalize(json);
+		return JsonLdProcessor.Canonicalize(json, safeMode: true);
 	}
 
 	public static string Canonicalize(JObject json)
 	{
-		return JsonLdProcessor.Canonicalize([json]);
+		return JsonLdProcessor.Canonicalize([json], safeMode: true);
 	}
 }
