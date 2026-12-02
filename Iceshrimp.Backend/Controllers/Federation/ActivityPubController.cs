@@ -307,7 +307,7 @@ public class ActivityPubController(
 	[EnableRequestBuffering(1024 * 1024)]
 	[ConsumesActivityStreamsPayload]
 	[ProducesResults(HttpStatusCode.Accepted)]
-	public async Task<AcceptedResult> Inbox(string? id)
+	public async Task<IActionResult> Inbox(string? id)
 	{
 		using var reader = new StreamReader(Request.Body, Encoding.UTF8, true, 1024, true);
 		var       body   = await reader.ReadToEndAsync();
@@ -320,7 +320,7 @@ public class ActivityPubController(
 			AuthenticatedUserId = HttpContext.GetActor()?.Id
 		});
 
-		return Accepted();
+		return new StatusCodeResult(StatusCodes.Status202Accepted);
 	}
 
 	[HttpGet("/emoji/{name}")]
