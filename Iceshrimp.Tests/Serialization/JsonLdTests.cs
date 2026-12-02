@@ -18,9 +18,6 @@ public class JsonLdTests
 		deserialized.Should().NotBeNull();
 		deserialized.Should().BeEquivalentTo(_actor);
 
-		var canonicalized = LdHelpers.Canonicalize(expanded);
-		canonicalized.Should().NotBeNull();
-
 		var compacted = LdHelpers.Compact(expanded);
 		compacted.Should().NotBeNull();
 
@@ -31,9 +28,5 @@ public class JsonLdTests
 		var compacted2 = LdHelpers.Compact(expanded2);
 		compacted2.Should().NotBeNull();
 		compacted2.Should().BeEquivalentTo(compacted);
-
-		var canonicalized2 = LdHelpers.Canonicalize(expanded2);
-		canonicalized2.Should().NotBeNull();
-		canonicalized2.Should().BeEquivalentTo(canonicalized);
 	}
 }

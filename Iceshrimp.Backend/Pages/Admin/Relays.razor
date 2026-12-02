@@ -11,10 +11,7 @@
 @inherits AdminComponentBase
 <AdminPageHeader Title="Relays"/>
 
-@if (!Options.Value.AcceptLdSignatures)
-{
-    <p><strong>Warning:</strong> The configuration option <code>AcceptLdSignatures</code> is not enabled. Activities received from relays will be rejected.</p>
-}
+<p><strong>Warning: </strong>Until support for Object Integrity Proofs is widespread, only Announce activities received from relays will be accepted.</p>
 
 <h3>Subscribe to new relay</h3>
 <EditForm FormName="add-host" Model="Model" OnSubmit="@OnSubmit">

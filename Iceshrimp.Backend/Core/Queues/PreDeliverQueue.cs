@@ -72,17 +72,7 @@ public class PreDeliverQueue(int parallelism)
 		                                   .ToListAsync(token);
 
 		if (inboxQueryResults.Count == 0) return;
-
-		string payload;
-		if (config.Value.AttachLdSignatures)
-		{
-			var keypair = await db.UserKeypairs.FirstAsync(p => p.UserId == jobData.ActorId, token);
-			payload = await activity.SignAndCompactAsync(keypair);
-		}
-		else
-		{
-			payload = activity.CompactToPayload();
-		}
+		var payload = activity.CompactToPayload();
 
 		ActivityCounter.Add(1, [new("activitypub.activity.type", activity.Type)]);
 		foreach (var inboxQueryResult in inboxQueryResults)
@@ -106,13 +96,6 @@ public class PreDeliverQueue(int parallelism)
 
 			var relays = await db.Relays.Where(p => p.Status == Relay.RelayStatus.Accepted).ToArrayAsync(token);
 			if (relays is []) return;
-
-			if (!config.Value.AttachLdSignatures || activity is ASDelete)
-			{
-				if (activity is ASDelete del) del.To = [new ASObjectBase($"{Constants.ActivityStreamsNs}#Public")];
-				var keypair = await db.UserKeypairs.FirstAsync(p => p.UserId == jobData.ActorId, token);
-				payload = await activity.SignAndCompactAsync(keypair);
-			}
 
 			foreach (var relay in relays)
 			{

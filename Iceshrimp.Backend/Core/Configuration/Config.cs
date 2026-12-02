@@ -66,8 +66,6 @@ public sealed class Config : IServiceConfiguration
 	{
 		public bool                 AuthorizedFetch           { get; init; } = true;
 		public bool                 ValidateRequestSignatures { get; init; } = true;
-		public bool                 AttachLdSignatures        { get; init; } = false;
-		public bool                 AcceptLdSignatures        { get; init; } = false;
 		public bool                 AllowLoopback             { get; init; } = false;
 		public bool                 AllowLocalIPv6            { get; init; } = false;
 		public bool                 AllowLocalIPv4            { get; init; } = false;

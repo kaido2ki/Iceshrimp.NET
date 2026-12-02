@@ -1,9 +1,7 @@
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using Iceshrimp.Backend.Core.Configuration;
-using Iceshrimp.Backend.Core.Database.Tables;
 using Iceshrimp.Backend.Core.Federation.ActivityStreams.Types;
-using Iceshrimp.Backend.Core.Federation.Cryptography;
 using Iceshrimp.Backend.Core.Helpers;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -110,18 +108,6 @@ public static class LdHelpers
 
 	extension(ASActivity activity)
 	{
-		public async Task<string> SignAndCompactAsync(UserKeypair keypair)
-		{
-			var expanded = Expand(activity) ?? throw new Exception("Failed to expand activity");
-			var signed = await LdSignature.SignAsync(expanded, keypair.PrivateKey,
-			                                         activity.Actor?.PublicKey?.Id ?? $"{activity.Actor!.Id}#main-key") ??
-			             throw new Exception("Failed to sign activity");
-			var compacted = Compact(signed) ?? throw new Exception("Failed to compact signed activity");
-			var payload   = JsonConvert.SerializeObject(compacted, JsonSerializerSettings);
-
-			return payload;
-		}
-
 		public string CompactToPayload()
 		{
 			var compacted = Compact(activity) ?? throw new Exception("Failed to compact signed activity");
@@ -160,15 +146,5 @@ public static class LdHelpers
 		var res = JsonLdProcessor.Expand(json, Options);
 		if (res.Count > 1) throw new Exception("Expansion resulted in more than one object, rejecting");
 		return res;
-	}
-
-	public static string Canonicalize(JArray json)
-	{
-		return JsonLdProcessor.Canonicalize(json, safeMode: true);
-	}
-
-	public static string Canonicalize(JObject json)
-	{
-		return JsonLdProcessor.Canonicalize([json], safeMode: true);
 	}
 }
