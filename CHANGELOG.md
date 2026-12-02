@@ -1,3 +1,15 @@
+## v2026.1.4-beta
+This is a security hotfix release. It's identical to v2026.1.3-beta, except for the security mitigations listed below. Upgrading is strongly recommended for all server operators.
+
+### Backend
+- Support for LD signatures has been removed, addressing a protocol-level security issue.
+- Updated SixLabors.ImageSharp to 4.1.5, mitigating several security vulnerabilities
+
+### Attribution
+This release was made possible by project contributors: Laura Hausmann
+
+Furthermore, I want to give special thanks to Wakefield for the vulnerability disclosure.
+
 ## v2026.1.3-beta
 This is a security hotfix release. It's identical to v2026.1.2-beta, except for the security mitigations listed below. Upgrading is strongly recommended for all server operators.
 
