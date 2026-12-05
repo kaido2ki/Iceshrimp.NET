@@ -37,7 +37,7 @@ public class NoteRenderer(
 	}
 
 	private PreviewNote Render(
-		Note note, List<PreviewUser> users, Dictionary<string, List<Note.MentionedUser>> mentions,
+		Note note, Dictionary<string, PreviewUser> users, Dictionary<string, List<Note.MentionedUser>> mentions,
 		Dictionary<string, List<Emoji>> emoji, Dictionary<string, List<PreviewAttachment>?> attachments,
 		Dictionary<string, PreviewPoll> polls, List<PreviewReaction> reactions
 	)
@@ -49,7 +49,7 @@ public class NoteRenderer(
 		var res = new PreviewNote
 		{
 			Id                = note.Id,
-			User              = users.First(p => p.Id == note.User.Id),
+			User              = users[note.User.Id],
 			Text              = renderedText?.Html,
 			Cw                = note.Cw,
 			RawText           = note.Text,
@@ -98,10 +98,11 @@ public class NoteRenderer(
 		return notes.ToDictionary(p => p.Id, p => emoji.Where(e => p.Emojis.Contains(e.Id)).ToList());
 	}
 
-	private async Task<List<PreviewUser>> GetUsersAsync(List<Note> notes)
+	private async Task<Dictionary<string, PreviewUser>> GetUsersAsync(List<Note> notes)
 	{
 		if (notes is []) return [];
-		return await userRenderer.RenderManyAsync(notes.Select(p => p.User).Distinct().ToList());
+		return await userRenderer.RenderManyAsync(notes.Select(p => p.User).Distinct().ToList())
+		                         .ContinueWithResult(p => p.ToDictionary(i => i.Id, i => i));
 	}
 
 	private async Task<Dictionary<string, List<PreviewAttachment>?>> GetAttachmentsAsync(List<Note> notes)
@@ -173,10 +174,24 @@ public class NoteRenderer(
 		return res;
 	}
 
+	private static IEnumerable<Note> CollectChildNotes(Note note, HashSet<Note> hits)
+	{
+		if (!hits.Add(note)) return [];
+		var replies = note.Reply != null ? CollectChildNotes(note.Reply, hits) : [];
+		var renotes = note.Renote != null ? CollectChildNotes(note.Renote, hits) : [];
+		return replies.Concat(renotes).Prepend(note);
+	}
+
+	private static IEnumerable<Note> CollectChildNotes(params IEnumerable<Note> notes)
+	{
+		HashSet<Note> hits = [];
+		return notes.SelectMany(p => CollectChildNotes(p, hits));
+	}
+
 	public async Task<List<PreviewNote>> RenderManyAsync(List<Note> notes)
 	{
 		if (notes is []) return [];
-		var allNotes    = notes.SelectMany<Note, Note?>(p => [p, p.Renote, p.Reply]).NotNull().Distinct().ToList();
+		var allNotes    = CollectChildNotes(notes).ToList();
 		var users       = await GetUsersAsync(allNotes);
 		var mentions    = await GetMentionsAsync(allNotes);
 		var emoji       = await GetEmojiAsync(allNotes);
