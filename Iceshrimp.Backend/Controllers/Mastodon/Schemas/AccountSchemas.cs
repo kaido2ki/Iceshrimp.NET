@@ -123,7 +123,7 @@ public abstract class AccountSchemas
 	{
 		[J("comment")]
 		[B(Name = "comment")]
-		public required string Comment { get; set; }
+		public string? Comment { get; set; }
 	}
 
 	public class AccountFollowSettingsRequest

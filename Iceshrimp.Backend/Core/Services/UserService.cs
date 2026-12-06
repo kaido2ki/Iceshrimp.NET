@@ -1480,26 +1480,34 @@ public class UserService(
 		}
 	}
 	
-	public async Task SetUserMemoAsync(User user, User target, string memoText)
+	public async Task SetUserMemoAsync(User user, User target, string? memoText)
 	{
-		if (memoText.Length > instance.Value.CharacterLimit)
+		if (memoText != null && memoText.Length > instance.Value.CharacterLimit)
 			throw GracefulException.UnprocessableEntity($"Memo text cannot exceed {instance.Value.CharacterLimit} characters");
 		
 		var existingMemo = await db.UserMemos.FirstOrDefaultAsync(p => p.ByUserId == user.Id && p.TargetUserId == target.Id);
-		if (existingMemo != null)
+		if (string.IsNullOrEmpty(memoText))
 		{
-			existingMemo.Text = memoText;
+			if (existingMemo == null) return;
+			db.Remove(existingMemo);
 		}
 		else
 		{
-			var memo = new UserMemo()
+			if (existingMemo != null)
 			{
-				ByUserId     = user.Id,
-				TargetUserId = target.Id,
-				Text         = memoText
-			};
+				existingMemo.Text = memoText;
+			}
+			else
+			{
+				var memo = new UserMemo
+				{
+					ByUserId     = user.Id,
+					TargetUserId = target.Id,
+					Text         = memoText
+				};
 			
-			db.Add(memo);
+				db.Add(memo);
+			}
 		}
 
 		await db.SaveChangesAsync();
