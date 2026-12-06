@@ -72,6 +72,7 @@ public class InstanceRegistrations(Config.SecuritySection config)
 	[J("approval_required")] public bool    ApprovalRequired => config.Registrations < Enums.Registrations.Open;
 	[J("message")]           public string? Message          => null;
 	[J("url")]               public string? Url              => null;
+	[J("oauth")]             public bool    Oauth            => false; // FIXME
 }
 
 public class InstanceUsage
