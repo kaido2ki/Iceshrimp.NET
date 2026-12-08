@@ -7,6 +7,7 @@ namespace Iceshrimp.Backend.Core.Services;
 
 public class PollService(
 	DatabaseContext db,
+	ActivityPub.NoteRenderer noteRenderer,
 	ActivityPub.ActivityRenderer activityRenderer,
 	ActivityPub.UserRenderer userRenderer,
 	ActivityPub.ActivityDeliverService deliverSvc
@@ -35,6 +36,15 @@ public class PollService(
 				        .ExecuteSqlAsync($"""UPDATE "poll" SET "votersCount" = GREATEST("votersCount", (SELECT SUM("total") FROM UNNEST("votes") AS "total")::integer, (SELECT COUNT(*) FROM (SELECT DISTINCT "userId" FROM "poll_vote" WHERE "noteId" = "poll"."noteId") AS sq)::integer) WHERE "noteId" = {poll.NoteId};""");
 		}
 
+		if (note.UserHost == null)
+		{
+			var updatedNote    = await noteRenderer.RenderAsync(note);
+			var noteActor      = userRenderer.RenderLite(note.User);
+			var updateActivity = ActivityPub.ActivityRenderer.RenderUpdate(updatedNote, noteActor);
+
+			await deliverSvc.DeliverToFollowersAsync(updateActivity, note.User, []);
+		}
+		
 		if (pollVote.User.Host != null) return;
 
 		var vote     = activityRenderer.RenderVote(pollVote, poll, note);
