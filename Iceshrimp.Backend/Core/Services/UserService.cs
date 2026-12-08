@@ -1030,7 +1030,7 @@ public class UserService(
 				});
 			}
 
-			follower.PrecomputedIsFollowedBy = false;
+			follower.PrecomputedIsFollowing = false;
 			eventSvc.RaiseUserUnfollowed(follower, user);
 		}
 	}
