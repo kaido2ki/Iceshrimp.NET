@@ -35,6 +35,8 @@ public class PollService(
 				        .ExecuteSqlAsync($"""UPDATE "poll" SET "votersCount" = GREATEST("votersCount", (SELECT SUM("total") FROM UNNEST("votes") AS "total")::integer, (SELECT COUNT(*) FROM (SELECT DISTINCT "userId" FROM "poll_vote" WHERE "noteId" = "poll"."noteId") AS sq)::integer) WHERE "noteId" = {poll.NoteId};""");
 		}
 
+		if (pollVote.User.Host != null) return;
+
 		var vote     = activityRenderer.RenderVote(pollVote, poll, note);
 		var actor    = userRenderer.RenderLite(pollVote.User);
 		var activity = ActivityPub.ActivityRenderer.RenderCreate(vote, actor);

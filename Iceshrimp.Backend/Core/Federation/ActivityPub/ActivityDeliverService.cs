@@ -21,6 +21,12 @@ public class ActivityDeliverService(
 		logger.LogDebug("Queuing deliver-to-followers jobs for activity {id}", activity.Id);
 		if (activity.Actor == null) throw new Exception("Actor must not be null");
 
+		if (actor.Host != null)
+		{
+			logger.LogWarning("Refusing to queue deliver-to-followers job for non-local user {id}", actor.Id);
+			return;
+		}
+
 		// @formatter:off
 		await queueService.PreDeliverQueue.EnqueueAsync(new PreDeliverJobData
 		{
@@ -36,6 +42,12 @@ public class ActivityDeliverService(
 	{
 		logger.LogDebug("Queuing deliver-to-recipients jobs for activity {id}", activity.Id);
 		if (activity.Actor == null) throw new Exception("Actor must not be null");
+
+		if (actor.Host != null)
+		{
+			logger.LogWarning("Refusing to queue deliver-to-recipients job for non-local user {id}", actor.Id);
+			return;
+		}
 
 		// @formatter:off
 		await queueService.PreDeliverQueue.EnqueueAsync(new PreDeliverJobData
@@ -69,6 +81,12 @@ public class ActivityDeliverService(
 	{
 		logger.LogDebug("Queuing deliver-to-inbox job for activity {id}", activity.Id);
 		if (activity.Actor == null) throw new Exception("Actor must not be null");
+
+		if (actor.Host != null)
+		{
+			logger.LogWarning("Refusing to queue deliver-to-inbox job for non-local user {id}", actor.Id);
+			return;
+		}
 
 		await queueService.DeliverQueue.EnqueueAsync(new DeliverJobData
 		{
