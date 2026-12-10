@@ -32,6 +32,10 @@ public class ASNote : ASObjectWithId
 	[JC(typeof(VC))]
 	public string? QuoteUri { get; set; }
 
+	[J("https://w3id.org/fep/044f#quote")]
+	[JC(typeof(ASObjectBaseConverter))]
+	public ASObjectBase? Quote { get; set; }
+
 	[J($"{Constants.ActivityStreamsNs}#content")]
 	[JC(typeof(VC))]
 	public string? Content { get; set; }

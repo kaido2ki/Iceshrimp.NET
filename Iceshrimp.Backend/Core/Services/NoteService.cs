@@ -1139,6 +1139,7 @@ public class NoteService(
 		var quoteUrl = note.MkQuote
 		               ?? note.QuoteUri
 		               ?? note.QuoteUrl
+		               ?? note.Quote?.Id
 		               ?? note.Tags?.OfType<ASTagRel>()
 		                      .Where(p => p.MediaType is Constants.APMime or Constants.ASMime)
 		                      .Where(p => p.Rel is $"{Constants.MisskeyNs}#_misskey_quote"
