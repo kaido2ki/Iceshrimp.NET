@@ -53,7 +53,7 @@
 <div class="flex">
     @if (Offset is > 0)
     {
-        <button class="button" role="link" data-target="/admin/federation?offset=@(Math.Max(0, Offset.Value - 50))"
+        <button class="button" role="link" data-target="/admin/bubble?offset=@(Math.Max(0, Offset.Value - 50))"
                 onclick="navigate(event)">❮ Previous page
         </button>
     }
@@ -64,7 +64,7 @@
 
     @if (_bubbleInstances.Length == 50)
     {
-        <button class="button" role="link" data-target="/admin/federation?offset=@((Offset ?? 0) + 50)" onclick="navigate(event)">
+        <button class="button" role="link" data-target="/admin/bubble?offset=@((Offset ?? 0) + 50)" onclick="navigate(event)">
             Next page
             ❯
         </button>
