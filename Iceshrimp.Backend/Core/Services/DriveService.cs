@@ -241,10 +241,11 @@ public class DriveService(
 		var storedInternal = storageConfig.Value.Provider == Enums.FileStorage.Local;
 
 		var shouldCache =
-			storageConfig.Value is { MediaRetentionTimeSpan: not null, MediaProcessing.LocalOnly: false }
+			storageConfig.Value is { MediaRetentionTimeSpan: not null }
 			&& buf.Length <= storageConfig.Value.MaxCacheSizeBytes;
 
-		var shouldStore = user.IsLocalUser || shouldCache;
+		var shouldStore   = user.IsLocalUser || shouldCache;
+		var shouldProcess = user.IsLocalUser || !storageConfig.Value.MediaProcessing.LocalOnly;
 
 		if (request.Uri == null && user.IsRemoteUser)
 			throw GracefulException.UnprocessableEntity("Refusing to store file without uri for remote user");
@@ -262,7 +263,7 @@ public class DriveService(
 
 		if (shouldStore)
 		{
-			if (isImage && isReasonableSize)
+			if (isImage && isReasonableSize && shouldProcess)
 			{
 				var ident = imageProcessor.IdentifyImage(buf, request);
 				if (ident == null)
