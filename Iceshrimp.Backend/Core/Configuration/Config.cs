@@ -160,9 +160,15 @@ public sealed class Config : IServiceConfiguration
 			get => MaxCacheSizeBytes?.ToString();
 			init
 			{
-				if (value == null || string.IsNullOrWhiteSpace(value) || value.Trim() == "0" || value.Trim() == "-1")
+				if (value == null || string.IsNullOrWhiteSpace(value) || value.Trim() == "0")
 				{
 					MaxCacheSizeBytes = null;
+					return;
+				}
+
+				if (value.Trim() == "-1")
+				{
+					MaxCacheSizeBytes = long.MaxValue;
 					return;
 				}
 
