@@ -129,9 +129,15 @@ public sealed class Config : IServiceConfiguration
 			get => MaxUploadSizeBytes?.ToString();
 			init
 			{
-				if (value == null || string.IsNullOrWhiteSpace(value) || value.Trim() == "0" || value.Trim() == "-1")
+				if (value == null || string.IsNullOrWhiteSpace(value) || value.Trim() == "0")
 				{
 					MaxUploadSizeBytes = null;
+					return;
+				}
+
+				if (value.Trim() == "-1")
+				{
+					MaxUploadSizeBytes = long.MaxValue;
 					return;
 				}
 
