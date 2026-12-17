@@ -1,23 +1,24 @@
 @using Iceshrimp.Assets.PhosphorIcons
 @using Iceshrimp.Frontend.Core.Services
 @using Iceshrimp.Shared.Schemas.Web
-@inject IJSRuntime Js
-@inject JsService  JsSvc
+@inject IJSRuntime                     Js;
+@inject JsService                      JsSvc;
+@inject IStringLocalizer<Localization> Loc;
 
 <dialog class="attachment-view" @onkeydown="OnKeyDown" @ref="Dialog">
-    <button @onclick="CloseDialog" @onclick:stopPropagation="true" class="close">
-        <Icon Name="Icons.X" Size="5rem"></Icon>
+    <button @onclick="CloseDialog" @onclick:stopPropagation="true" class="carousel-btn close">
+        <Icon Name="Icons.X" Size="2rem"/>
     </button>
-    @if (Focused < _refs.Count - 1)
-    {
-        <button @onclick="Next" @onclick:stopPropagation="true" class="carousel-btn next">
-            <Icon Name="Icons.ArrowRight" Size="2rem" />
-        </button>
-    }
     @if (Focused > 0)
     {
         <button @onclick="Prev" @onclick:stopPropagation="true" class="carousel-btn prev">
-            <Icon Name="Icons.ArrowLeft" Size="2rem" />
+            <Icon Name="Icons.ArrowLeft" Size="2rem"/>
+        </button>
+    }
+    @if (Focused < _refs.Count - 1)
+    {
+        <button @onclick="Next" @onclick:stopPropagation="true" class="carousel-btn next">
+            <Icon Name="Icons.ArrowRight" Size="2rem"/>
         </button>
     }
     <div class="wrap" @ref="Scroller" @onscroll="Scroll">
@@ -27,7 +28,10 @@
                 <img class="attachment" src="@element.Url" alt="@element.AltText" fetchpriority="low"/>
                 @if (!string.IsNullOrWhiteSpace(element.AltText))
                 {
-                    <div class="alt-text">@element.AltText</div>
+                    <details class="alt-text">
+                        <summary>@Loc[L.Common_AltText]</summary>
+                        @element.AltText
+                    </details>
                 }
             </div>
         }

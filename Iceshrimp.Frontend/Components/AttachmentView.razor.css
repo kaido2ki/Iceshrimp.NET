@@ -1,91 +1,84 @@
 .attachment-view {
+    width: 100dvw;
+    height: 100dvh;
+    max-width: unset;
+    max-height: unset;
+    margin: 0;
+    padding: 0;
     background-color: transparent;
-    max-height: 100vh;
-    max-width: 100vw;
+    border: none;
+    border-radius: 0;
+}
+
+.carousel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    width: 3rem;
+    height: 3rem;
+    background-color: color-mix(in srgb, var(--foreground-color) 70%, transparent);
+    color: var(--font-color);
+    border-radius: var(--btn-radius);
+}
+
+.carousel-btn:hover {
+    background-color: color-mix(in srgb, var(--hover-color) 70%, transparent);
+}
+
+.close {
+    top: 0.5rem;
+    left: 0.5rem;
+}
+
+.prev {
+    left: 0.5rem;
+    top: 50%;
+}
+
+.next {
+    right: 0.5rem;
+    top: 50%;
+}
+
+.wrap {
+    display: grid;
+    grid-auto-flow: column;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
 }
 
 .container {
     display: flex;
     flex-direction: column;
-    flex: 0 0 auto;
-    width: 100%;
-    height: 100%;
+    width: 100dvw;
+    height: 100dvh;
+    overflow-y: auto;
     scroll-snap-align: center;
-    justify-content: center;
-    align-content: center;
-    background-color: transparent;
+    scroll-snap-stop: always;
 }
 
 .attachment {
-    max-width: 85%;
-    max-height: 85%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
-    margin: auto;
-    min-height: 50%;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-}
-
-.wrap {
-    background-color: transparent;
-    scroll-snap-type: x mandatory;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    overflow: auto;
-    flex-wrap: nowrap;
-}
-
-::backdrop {
-    opacity: 50%;
-    background-color: black;
-}
-
-.close {
-    position: absolute;
-    top: 0%;
-    right: 0%;
-    background-color: transparent;
-    color: var(--light-color);
-}
-
-.next {
-    position: absolute;
-    top: 50%;
-    right: 0%;
-    background-color: transparent;
-    color: var(--light-color);
-    > .icon-wrapper {
-        margin-left: 3rem;
-    }
-}
-
-.prev {
-    position: absolute;
-    top: 50%;
-    left: 0%;
-    background-color: transparent;
-    color: var(--light-color);
-    > .icon-wrapper {
-        margin-right: 3rem;
-    }
 }
 
 .alt-text {
-    overflow: auto;
-    max-width: 50%;
-    max-height: 30%;
-    min-height: 3rem;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: auto;
-    background-color: rgb(0 0 0 / 0.5);
-    color: var(--light-color);
-    padding: 1rem;
-    border-radius: 0.5rem;
+    margin-top: -3rem;
+    padding: 0.5rem;
+    z-index: 2;
 }
 
-.carousel-btn {
-    width: 6rem;
-    height: 6rem;
+.alt-text summary {
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.5rem;
+    background-color: color-mix(in srgb, var(--foreground-color) 70%, transparent);
+    color: var(--font-color);
+    border-radius: var(--btn-radius);
+}
+
+.alt-text summary:hover {
+    background-color: color-mix(in srgb, var(--hover-color) 70%, transparent);
 }
