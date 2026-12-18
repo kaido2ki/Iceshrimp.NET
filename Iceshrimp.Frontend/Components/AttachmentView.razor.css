@@ -65,9 +65,12 @@
 }
 
 .alt-text {
-    margin-top: -3rem;
+    width: 100%;
+    max-width: 45rem;
+    margin: 0 auto;
     padding: 0.5rem;
     z-index: 2;
+    white-space: normal;
 }
 
 .alt-text summary {
@@ -81,4 +84,8 @@
 
 .alt-text summary:hover {
     background-color: color-mix(in srgb, var(--hover-color) 70%, transparent);
+}
+
+.alt-text .content {
+    white-space: pre-wrap;
 }
