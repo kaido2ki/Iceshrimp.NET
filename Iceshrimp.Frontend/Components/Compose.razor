@@ -527,8 +527,9 @@
         }
         catch (ApiException e)
         {
-            SendButton.State = StateButton.StateEnum.Failed;
+            SendButton.State = StateButton.StateEnum.Initial;
             await GlobalComponentSvc.NoticeDialog?.DisplayApiError(e)!;
+            SendLock = false;
             return;
         }
 
