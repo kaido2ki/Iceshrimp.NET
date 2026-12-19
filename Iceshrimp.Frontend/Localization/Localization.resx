@@ -593,7 +593,7 @@
         <value>Client Logs</value>
     </data>
     <data name="ErrorUi_LogsWarning" xml:space="preserve">
-        <value>These logs may contain sensitive information, please do not post them publicly.\nProviding them to developers upon request may help with debugging.</value>
+        <value>These logs may contain sensitive information, please do not post them publicly. Providing them to developers upon request may help with debugging.</value>
     </data>
     <data name="Common_Download" xml:space="preserve">
         <value>Download</value>
@@ -1151,7 +1151,7 @@
         <value>An unhandled Exception has occured</value>
     </data>
     <data name="ErrorUi_JoinSupportChat" xml:space="preserve">
-        <value>If this issue happens more than once, please join our support chat at:</value>
+        <value>If this issue happens more than once, please create an issue or join our support chat below.</value>
     </data>
     <data name="ErrorUi_StackTrace" xml:space="preserve">
         <value>Providing the below stack trace and version information will aid in debugging.</value>
@@ -1686,5 +1686,8 @@
     </data>
     <data name="ErrorUi_CreateIssue" xml:space="preserve">
         <value>Report bugs/issues</value>
+    </data>
+    <data name="ErrorUi_SupportChat" xml:space="preserve">
+        <value>Support chat</value>
     </data>
 </root>

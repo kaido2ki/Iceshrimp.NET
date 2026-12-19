@@ -2,6 +2,7 @@
 @using Blazored.LocalStorage
 @using Iceshrimp.Assets.PhosphorIcons
 @using Iceshrimp.Frontend.Core.InMemoryLogger
+@using Iceshrimp.Frontend.Core.Miscellaneous
 @using Iceshrimp.Frontend.Core.Services
 @inject IStringLocalizer<Localization> Loc;
 @inject NavigationManager              Navigation;
@@ -18,7 +19,6 @@
         <div class="text">
             <div>
                 @Loc[L.ErrorUi_JoinSupportChat]
-                <a href="https://chat.iceshrimp.dev/" target="_blank">https://chat.iceshrimp.dev/</a><br/>
                 @Loc[L.ErrorUi_StackTrace]
             </div>
         </div>
@@ -57,9 +57,13 @@
     <button class="button" @onclick="Reload"><Icon Name="Icons.ArrowsClockwise"/>@Loc[L.ErrorUi_Reload]</button>
     <button class="button" @onclick="DownloadLogs"><Icon Name="Icons.DownloadSimple"/>@Loc[L.ErrorUi_DownloadLogs]</button>
     <button class="button" @onclick="ClearData"><Icon Name="Icons.Warning"/>@Loc[L.ErrorUi_ClearData]</button>
-    <a class="button" href="https://issues.iceshrimp.dev" target="_blank">
+    <a class="button" href="@Constants.IssueTrackerUrl" target="_blank">
         <Icon Name="Icons.Bug"/>
         @Loc[L.ErrorUi_CreateIssue]
+    </a>
+    <a class="button" href="@Constants.SupportChatUrl" target="_blank">
+        <Icon Name="Icons.Chat"/>
+        @Loc[L.ErrorUi_SupportChat]
     </a>
 </div>
 

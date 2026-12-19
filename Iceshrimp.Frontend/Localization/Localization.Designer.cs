@@ -3380,5 +3380,11 @@ namespace Iceshrimp.Frontend.Localization {
                 return ResourceManager.GetString("ErrorUi_CreateIssue", resourceCulture);
             }
         }
+        
+        internal static string ErrorUi_SupportChat {
+            get {
+                return ResourceManager.GetString("ErrorUi_SupportChat", resourceCulture);
+            }
+        }
     }
 }
