@@ -57,7 +57,10 @@
     <button class="button" @onclick="Reload"><Icon Name="Icons.ArrowsClockwise"/>@Loc[L.ErrorUi_Reload]</button>
     <button class="button" @onclick="DownloadLogs"><Icon Name="Icons.DownloadSimple"/>@Loc[L.ErrorUi_DownloadLogs]</button>
     <button class="button" @onclick="ClearData"><Icon Name="Icons.Warning"/>@Loc[L.ErrorUi_ClearData]</button>
-
+    <a class="button" href="https://issues.iceshrimp.dev" target="_blank">
+        <Icon Name="Icons.Bug"/>
+        @Loc[L.ErrorUi_CreateIssue]
+    </a>
 </div>
 
 @code {

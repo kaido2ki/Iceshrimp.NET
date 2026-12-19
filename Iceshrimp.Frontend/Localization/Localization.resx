@@ -1684,4 +1684,7 @@
     <data name="Settings_DeleteAccount_ConfirmTOTP" xml:space="preserve">
         <value>Enter your TOTP to confirm:</value>
     </data>
+    <data name="ErrorUi_CreateIssue" xml:space="preserve">
+        <value>Report bugs/issues</value>
+    </data>
 </root>

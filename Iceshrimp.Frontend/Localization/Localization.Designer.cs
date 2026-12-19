@@ -3374,5 +3374,11 @@ namespace Iceshrimp.Frontend.Localization {
                 return ResourceManager.GetString("Settings_DeleteAccount_ConfirmTOTP", resourceCulture);
             }
         }
+        
+        internal static string ErrorUi_CreateIssue {
+            get {
+                return ResourceManager.GetString("ErrorUi_CreateIssue", resourceCulture);
+            }
+        }
     }
 }
