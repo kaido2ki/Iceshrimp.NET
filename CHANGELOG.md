@@ -91,7 +91,7 @@
 
 ### Backend
 - Added support for translating posts
-	- The backend does not any translation providers on its own, instead [leaving that to plugins](https://kb.iceshrimp.dev/s/docs/doc/translation-plugins-RfM5UXIb2T)
+	- The backend does not support any translation providers on its own, instead [leaving that to plugins](https://kb.iceshrimp.dev/s/docs/doc/translation-plugins-RfM5UXIb2T)
 - Added `audio/wav` and `audio/x-wav` to browser safe mime type list
 - Added support for federating `toot:attributionDomains`
 - Added support for quote implementations that only send `quote`
