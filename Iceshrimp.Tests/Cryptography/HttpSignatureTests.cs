@@ -39,7 +39,7 @@ public class HttpSignatureTests
 	}
 
 	[TestMethod]
-	public async Task InvalidSignatureDateTest()
+	public async Task PastSignatureDateTest()
 	{
 		var provider = MockObjects.ServiceProvider;
 
@@ -48,6 +48,24 @@ public class HttpSignatureTests
 		                                   MockObjects.User, MockObjects.UserKeypair);
 
 		request.Headers.Date = DateTimeOffset.Now - TimeSpan.FromHours(13);
+
+		var task = request.VerifyAsync(MockObjects.UserKeypair.PublicKey);
+		var e    = await Assert.ThrowsAsync<GracefulException>(() => task);
+		e.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+		e.Message.Should().Be("Request signature is either too old or too new");
+		e.Error.Should().Be("Forbidden");
+	}
+	
+	[TestMethod]
+	public async Task FutureSignatureDateTest()
+	{
+		var provider = MockObjects.ServiceProvider;
+
+		var httpRqSvc = provider.GetService<HttpRequestService>();
+		var request = httpRqSvc!.GetSigned("https://example.org/users/1234", ["application/ld+json"],
+		                                   MockObjects.User, MockObjects.UserKeypair);
+
+		request.Headers.Date = DateTimeOffset.Now + TimeSpan.FromHours(13);
 
 		var task = request.VerifyAsync(MockObjects.UserKeypair.PublicKey);
 		var e    = await Assert.ThrowsAsync<GracefulException>(() => task);
@@ -199,6 +217,38 @@ public class HttpSignatureTests
 		const string opaque  = "stub";
 
 		var created = (int)(DateTime.UtcNow - TimeSpan.FromHours(24) - DateTime.UnixEpoch).TotalSeconds;
+		var expires = (int)(DateTime.UtcNow + TimeSpan.FromHours(1) - DateTime.UnixEpoch).TotalSeconds;
+
+		var sigHeader =
+			$"keyId=\"{keyId}\",algorithm=\"{algo}\",created=\"{created}\",expires=\"{expires}\",headers=\"{headers}\",opaque=\"{opaque}\",signature=\"stub\"";
+
+		var parsed = HttpSignature.Parse(sigHeader);
+		var dict   = new HeaderDictionary { { "host", "example.org" } };
+		var signingString =
+			HttpSignature.GenerateSigningString(headers.Split(" "), "GET", "/", "", dict, "example.org", parsed);
+
+		var keypair = MockObjects.UserKeypair;
+		var rsa     = RSA.Create();
+		rsa.ImportFromPem(keypair.PrivateKey);
+		var signatureBytes = rsa.SignData(Encoding.UTF8.GetBytes(signingString), HashAlgorithmName.SHA256,
+		                                  RSASignaturePadding.Pkcs1);
+		sigHeader = sigHeader.Replace("signature=\"stub\"", $"signature=\"{Convert.ToBase64String(signatureBytes)}\"");
+		parsed    = HttpSignature.Parse(sigHeader);
+
+		var task = HttpSignature.VerifySignatureAsync(keypair.PublicKey, signingString, parsed, dict, null);
+		var ex   = await Assert.ThrowsAsync<GracefulException>(() => task);
+		ex.Message.Should().Be("Request signature is either too old or too new");
+	}
+	
+	[TestMethod]
+	public async Task PseudoHeaderTooNewTest()
+	{
+		const string keyId   = "https://example.org/users/user#main-key";
+		const string algo    = "hs2019";
+		const string headers = "(request-target) host (created) (expires) (opaque)";
+		const string opaque  = "stub";
+
+		var created = (int)(DateTime.UtcNow + TimeSpan.FromHours(24) - DateTime.UnixEpoch).TotalSeconds;
 		var expires = (int)(DateTime.UtcNow + TimeSpan.FromHours(1) - DateTime.UnixEpoch).TotalSeconds;
 
 		var sigHeader =
