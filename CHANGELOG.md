@@ -1,3 +1,188 @@
+## v2026.2-beta
+### Highlights
+- Massively improved public preview with full threading
+- Support for Mastodon clients using the API endpoints introduced in Mastodon v5.0
+- Added support for translating posts (requires installing a backend plugin)
+- Many months of UX improvements, bug fixes, performance improvements and more!
+
+### Blazor frontend
+- Added back button to settings/moderation pages on mobile
+- Added open and close animations for dialogs, popovers, and the sidebar on mobile
+- Added a quote inaccessible indicator
+- Added more instance details to the frontend's about page (rules, description, logo, banner)
+- Added ability to set [attribution domains](https://blog.joinmastodon.org/2024/07/highlighting-journalism-on-mastodon/)
+- Added share button on notes and profiles
+- Added full localization support (currently English and French)
+- Added client preferences, with:
+	- Custom CSS
+	- Theme switcher
+	- UI language switcher
+- Added advanced search dropdown to the search tab
+- Added buttons to mark individual or all notifications as read
+- Added buttons to scroll to top and refetch the timeline
+- Added page to manage logged-in sessions
+- Added support for filters and managing them
+- Added support for push notifications with note previews
+- Added wellbeing preferences to:
+	- Hide interaction counts
+	- Hide reactions
+	- Hide quotes
+	- Hide renotes
+	- Hide following/followers counts
+- Added page to manage user blocks
+- Added ability to delete reports
+- Added the ability to forward reports on creation (only if you're a mod or admin)
+- Added support for muting renotes by users you follow
+- Added page to delete your account
+- Added tag timeline
+- Fixed display of remote reports in mod UI
+- Fixed styling of checkboxes
+- Fixed issue where notifications page couldn't be scrolled
+- Fixed the alignment of the renoted by indicator
+- Fixed crash when copying to clipboard fails
+- Fixed vibration at certain scroll heights
+- Fixed sidebar not closing when navigating on mobile
+- Fixed crash when switching pages too quickly
+- Fixed the 404 page not loading
+- Fixed wrapping of report comments
+- Fixed crash on share page
+- Fixed unreachable 'Note' button on dynamic screen height
+- Fixed freeze when sending a note while the frontend crashes
+- Inline quote text is now stripped when parsing remote non-MFM notes
+- Clicking on a user's avatar or display name on any note in the timeline or thread view now takes you to their profile
+- Renote indicator now shows icons for automated accounts
+- Profile page timeline now shows replies and respects filters
+- Empty display names now fall back to username
+- Frontend can now be installed as a PWA
+- Account domain is now used as a fallback for the instance name instead of "Iceshrimp.NET"
+- Uncategorized emojis are now displayed before categorized ones in the management page
+- Made action buttons easier to click on mobile
+- Long names now get truncated on the profile page
+- Moved "follows you" badge to be with the other badges
+- Note visibility is now clamped when replying/quoting/renoting and options in composer are clamped too
+- Quote button is now disabled on notes you shouldn't be able to quote
+- Dropdowns now use the [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API)
+- Emoji picker has been refactored:
+	- Search bar is now more compact and always visible
+	- More emojis are shown at once on desktop
+	- Up to 8 recent emojis are saved
+	- Unicode emojis are now supported
+	- You can now close the picker with the escape key
+	- Added a persistent skin tone filter setting
+- Improved UX for profile page in settings
+- Made profile badges more distinct at a glance with color
+- Improved alignment of profile badges and buttons on mobile
+- Made the note CW label easier to click
+- Made profile badges more distinct at a glance with color
+- Switched to a new intersection observer
+- Redesigned banner component to fit the modern visual appearance
+- Banner container is now centered on mobile
+
+### Static pages (public preview, admin dashboard, queue dashboard, etc.)
+- Added option to remove instance icon and banner from homepage
+- Fixed public preview "Sequence contains no elements" error
+- Fixed bubble and invite pagination
+- Public preview has been completely overhauled and now shows full thread views, reactions, etc
+- Admin dashboard now shows a preview of instance icon and banner
+- Account domain is now used as a fallback for the instance name instead of "Iceshrimp.NET"
+- Move the add form above tables for admin pages such as federation and user management
+- Made the local/remote switch more accessible on admin user management page
+- Admin dashboard now uses an estimate of total note count to prevent slow loads
+
+### Backend
+- Added support for translating posts
+	- The backend does not any translation providers on its own, instead [leaving that to plugins](https://kb.iceshrimp.dev/s/docs/doc/translation-plugins-RfM5UXIb2T)
+- Added `audio/wav` and `audio/x-wav` to browser safe mime type list
+- Added support for federating `toot:attributionDomains`
+- Added support for quote implementations that only send `quote`
+- Fixed duplicate bites being received from software like Wafrn
+- Fixed likes/unlikes not getting sent to followers when liking local notes
+- Fixed link verification logic
+- Fixed FollowedBy being updated instead of Following when removing a follower
+- Fixed support for object-style `_misskey_quote` relations
+- Fixed object storage prefix issues for instances that migrated from -js
+- Fixed static assets handler incorrectly setting `content-encoding: plain` when returning unencoded content
+- Fixed erroneous null string response for inbox endpoint
+- Fixed making link nodes inside other MFM function nodes
+- Fixed poll votes from remote users being queued to be delivered to remote instances
+- Fixed remote media not being cached when Storage.MediaProcessing.LocalOnly is true
+- Fixed StorageSection.MaxCacheSize parsing for -1 values
+- Fixed erroneous IConditionalService service registration under some circumstances
+- Fixed LibVips blurhash implementation failing due to incompatible type sizes
+- Fixed notification bite database delete constraint
+- Fixed edge cases in VipsProcessor blurhash implementation
+- Removed unused database function for getting the note attachments array as a varchar
+- MIME types are now properly parsed to allow for types like `audio/ogg; codecs=opus`
+- Improved search query speeds with attachment filters
+- MetaVersion is no longer required to import Misskey-style emoji zips
+- User memos are now removed from the database when they're cleared
+- Account lists with handles starting with @s can now be imported correctly
+- MathML is now properly parsed
+- URLs with non-ASCII characters are now explicitly marked as links
+- Thumbnails are now gamma-aware scaled by default when using libvips
+- Matching host between actor uri and key id are now enforced
+- Legacy bcrypt hashes are now migrated to modern hashes
+- Activities are now addressed explicitly
+- Unsafe array conversions in the LibVips blurhash implementation are now replaced with safe copies
+
+### Iceshrimp API
+- Added `DELETE /api/iceshrimp/sessions/all` to terminate all web/masto sessions that aren't the current one
+- Added `GET /api/iceshrimp/settings/blocking` to get all user blocks
+- Added `POST /api/iceshrimp/users/{id}/mute-renotes` to mute a user's renotes
+- Added `POST /api/iceshrimp/users/{id}/unmute-renotes` to unmute a user's renotes
+- Added `DELETE /api/iceshrimp/misc/delete_account` to delete your account
+- Added `GET /api/iceshrimp/timelines/tag/{hashtag}`
+- Added the ability to forward reports on creation (only if you're a mod or admin)
+- Fixed DeleteAvatar and DeleteBanner endpoints not properly clearing avatar/banner IDs
+- Fixed rendering QuoteInaccessible on renotes
+- Fixed an issue where "Filter replies to users you do not follow" did not work as expected in some cases
+- Changed `POST /api/iceshrimp/notes/{id}/delete` to `DELETE /api/iceshrimp/notes/{id}`
+- Changed `POST /api/iceshrimp/users/{id}/delete` to `DELETE /api/iceshrimp/users/{id}`
+
+### Mastodon client API
+- Added `bubble` timeline to InstanceV2
+- Added [an extension](https://kb.iceshrimp.dev/s/docs/doc/mastodon-api-extensions-D2nKy75Cr9#h-bite-controls) for bite controls
+- Added the ability to forward reports on creation (only if you're a mod or admin)
+- Added support for muting boosts by users you follow
+- Added support for viewing peers and domain blocks
+- Added support for translating posts
+- Added support for `GET /api/v1/accounts/{id}/lists`
+- Added support for managing attribution domains
+- Fixed bubble domains being visible without authentication
+- Fixed improper serialization in the streaming API
+- Moderator/admin roles are now rendered on local users
+- Notifications marker can no longer be set to any string and will throw if not a numeric value
+- Account fields can now be deserialized as either a hash or array, meaning both Mastodon and Akkoma clients should both be able to set this now
+- Switched scopes on a few endpoints to properly match Mastodon/Pleroma (votes, boost/unboost, mark notifs as read)
+- More details are now shown when sending invalid data to the API
+- Fixed an issue where conversations showed the wrong note in the thread as last_status
+- Fixed an issue where "Filter replies to users you do not follow" did not work as expected in some cases
+- [Mastodon 4.6.0 API changes](https://blog.joinmastodon.org/2026/06/mastodon-4-6-for-devs/):
+	- Added `GET /api/v1/profile`
+	- Added `PATCH /api/v1/profile`
+	- Added `exclude_direct` param to statuses list
+	- Added some extra properties to InstanceV1 and InstanceV2
+- [Mastodon 5.0 API changes](https://blog.joinmastodon.org/2026/11/mastodon-5-0-for-devs/):
+	- Added new query params to `GET /api/v1/timelines/home`:
+		- `exclude_direct`
+		- `exclude_reblogs`
+		- `exclude_quotes`
+		- `exclude_replies`
+	- Stubbed `state` in `AccountEntity`
+	- Stubbed `reactions_allowed` prop in `AnnouncementEntity`
+- [Chuckya's API extensions](https://github.com/TheEssem/chuckya/wiki/API) are now fully supported:
+	- Added `GET /api/v1/instance/bubble_domains`
+	- Added `GET /api/v1/statuses/{id}/reactions`
+	- Added `reactions_count` prop to rendered posts
+	- Stubbed gif search props in InstanceV1 and InstanceV2
+- Our extension at `POST /api/v1/users/{id}/bite` was deprecated in favor of `POST /api/v1/accounts/{id}/bite`
+	- Bite extension number was updated from 1 to 2
+
+### Attribution
+This release was made possible by project contributors: Kopper, Laura Hausmann, Lilian, Lunya, mkljczk, nicole mikołajczyk, notfire, Oneric, pancakes, Tamara Schmitz & Tournesol
+
+Furthermore, I want to give special thanks to Ugur Celik (ucsurf) for disclosing a vulnerability fixed in this release.
+
 ## v2026.1.4-beta
 This is a security hotfix release. It's identical to v2026.1.3-beta, except for the security mitigations listed below. Upgrading is strongly recommended for all server operators.
 

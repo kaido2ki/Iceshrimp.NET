@@ -39,7 +39,7 @@
 
     <!-- Version metadata -->
     <PropertyGroup>
-        <VersionPrefix>2026.1.4</VersionPrefix>
+        <VersionPrefix>2026.2</VersionPrefix>
         <VersionSuffix>beta</VersionSuffix>
     </PropertyGroup>
 
