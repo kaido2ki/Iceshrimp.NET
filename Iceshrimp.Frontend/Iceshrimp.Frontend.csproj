@@ -23,7 +23,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="AngleSharp" Version="1.8.5" />
+        <PackageReference Include="AngleSharp" Version="1.11.3" />
         <PackageReference Include="Blazored.LocalStorage" Version="4.5.0" />
         <PackageReference Include="Iceshrimp.Assets.Branding" Version="1.1.0" />
         <PackageReference Include="Iceshrimp.Assets.Emoji" Version="1.4.0" />
@@ -34,7 +34,7 @@
         <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Logging.Configuration" Version="10.0.16" />
-        <PackageReference Include="TypedSignalR.Client" Version="3.6.0" OutputItemType="Analyzer" ReferenceOutputAssembly="false">
+        <PackageReference Include="TypedSignalR.Client" Version="3.7.1" OutputItemType="Analyzer" ReferenceOutputAssembly="false">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
