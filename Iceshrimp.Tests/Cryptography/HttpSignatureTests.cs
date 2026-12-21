@@ -52,7 +52,7 @@ public class HttpSignatureTests
 		var task = request.VerifyAsync(MockObjects.UserKeypair.PublicKey);
 		var e    = await Assert.ThrowsAsync<GracefulException>(() => task);
 		e.StatusCode.Should().Be(HttpStatusCode.Forbidden);
-		e.Message.Should().Be("Request signature is too old");
+		e.Message.Should().Be("Request signature is either too old or too new");
 		e.Error.Should().Be("Forbidden");
 	}
 
@@ -219,6 +219,6 @@ public class HttpSignatureTests
 
 		var task = HttpSignature.VerifySignatureAsync(keypair.PublicKey, signingString, parsed, dict, null);
 		var ex   = await Assert.ThrowsAsync<GracefulException>(() => task);
-		ex.Message.Should().Be("Request signature is too old");
+		ex.Message.Should().Be("Request signature is either too old or too new");
 	}
 }
