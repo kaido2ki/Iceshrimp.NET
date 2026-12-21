@@ -111,8 +111,11 @@ public static class ServiceExtensions
 			});
 		}
 
-		public void AddSlidingWindowRateLimiter()
+		public void AddSlidingWindowRateLimiter(IConfiguration configuration)
 		{
+			var enabled = configuration.GetSection("Instance").Get<Config.InstanceSection>()?.EnableRateLimits ?? true;
+			if (!enabled) return;
+			
 			//TODO: rate limit status headers - maybe switch to https://github.com/stefanprodan/AspNetCoreRateLimit?
 			//TODO: alternatively just write our own
 			services.AddRateLimiter(options =>

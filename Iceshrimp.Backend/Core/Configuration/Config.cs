@@ -45,6 +45,7 @@ public sealed class Config : IServiceConfiguration
 		[Required]         public string  AccountDomain              { get; init; } = null!;
 		[Range(1, 100000)] public int     CharacterLimit             { get; init; } = 8192;
 		public                    string? RedirectIndexTo            { get; init; }
+		public                    bool    EnableRateLimits           { get; init; } = true;
 
 		public string? AdditionalDomains
 		{
