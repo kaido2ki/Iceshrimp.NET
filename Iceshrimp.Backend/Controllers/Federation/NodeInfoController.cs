@@ -60,8 +60,8 @@ public class NodeInfoController(
 			Maintainer                 = new NodeInfoResponse.Maintainer { Name = "todo", Email = adminContact },
 			Languages                  = [],
 			TosUrl                     = "todo",
-			RepositoryUrl              = new Uri(Constants.RepositoryUrl),
-			FeedbackUrl                = new Uri(Constants.IssueTrackerUrl),
+			RepositoryUrl              = new Uri(Iceshrimp.Shared.Constants.RepositoryUrl),
+			FeedbackUrl                = new Uri(Iceshrimp.Shared.Constants.IssueTrackerUrl),
 			ThemeColor                 = themeColor,
 			DisableRegistration        = true,
 			DisableLocalTimeline       = false,
@@ -117,9 +117,9 @@ public class NodeInfoController(
 				Version  = instance.Version,
 				Codename = instance.Codename,
 				Edition  = instance.Edition,
-				Homepage = new Uri(Constants.ProjectHomepageUrl),
+				Homepage = new Uri(Iceshrimp.Shared.Constants.ProjectHomepageUrl),
 				Repository = Request.Path.Value?.EndsWith("2.1") ?? false
-					? new Uri(Constants.RepositoryUrl)
+					? new Uri(Iceshrimp.Shared.Constants.RepositoryUrl)
 					: null
 			},
 			Protocols = ["activitypub"],

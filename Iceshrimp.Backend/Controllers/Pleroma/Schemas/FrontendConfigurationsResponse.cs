@@ -1,4 +1,4 @@
-using Iceshrimp.Backend.Core.Configuration;
+using Iceshrimp.Shared;
 using J = System.Text.Json.Serialization.JsonPropertyNameAttribute;
 
 namespace Iceshrimp.Backend.Controllers.Pleroma.Schemas;

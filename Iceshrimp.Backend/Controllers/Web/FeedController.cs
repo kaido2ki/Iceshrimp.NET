@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Constants = Iceshrimp.Shared.Constants;
 
 namespace Iceshrimp.Backend.Controllers.Web;
 
