@@ -24,9 +24,14 @@ public static class QueryableTimelineExtensions
 			var q = heuristic < Cutoff
 				? query.Where(FollowingAndOwnLowFreqExpr(user, db))
 				: query.Where(note => note.User == user || note.User.IsFollowedBy(user));
-		
+
 			if (user.UserSettings?.HideRepliesNotFollowing == true)
-				q = q.Where(note => note.User == user || note.MastoReplyUser == null || note.MastoReplyUser.IsFollowedBy(user));
+				q = q.Where(note => note.User == user
+				                    || note.MastoReplyUser == null
+				                    || note.MastoReplyUser == user
+				                    || note.MastoReplyUser.IsFollowedBy(user)
+				                    || note.Mentions.Contains(user.Id)
+				                    || note.VisibleUserIds.Contains(user.Id));
 
 			return q;
 		}
