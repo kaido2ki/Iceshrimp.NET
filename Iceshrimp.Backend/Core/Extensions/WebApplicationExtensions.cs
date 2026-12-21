@@ -28,18 +28,26 @@ public static class WebApplicationExtensions
 		public IApplicationBuilder UseCustomMiddleware()
 		{
 			// Caution: make sure these are in the correct order
-			return app.UseMiddleware<RequestDurationMiddleware>()
-			          .UseMiddleware<ErrorHandlerMiddleware>()
-			          .UseMiddleware<RequestVerificationMiddleware>()
-			          .UseMiddleware<RequestBufferingMiddleware>()
-			          .UseMiddleware<AuthenticationMiddleware>()
-			          .UseRateLimiter()
-			          .UseMiddleware<AuthorizationMiddleware>()
-			          .UseMiddleware<FederationSemaphoreMiddleware>()
-			          .UseMiddleware<AuthorizedFetchMiddleware>()
-			          .UseMiddleware<InboxValidationMiddleware>()
-			          .UseOutputCache()
-			          .UseMiddleware<BlazorSsrHandoffMiddleware>();
+			app.UseMiddleware<RequestDurationMiddleware>()
+			   .UseMiddleware<ErrorHandlerMiddleware>()
+			   .UseMiddleware<RequestVerificationMiddleware>()
+			   .UseMiddleware<RequestBufferingMiddleware>()
+			   .UseMiddleware<AuthenticationMiddleware>();
+
+			var instanceConfig = app.ApplicationServices.GetRequiredService<IOptions<Config.InstanceSection>>();
+			if (instanceConfig.Value.EnableRateLimits)
+			{
+				app.UseRateLimiter();
+			}
+			             
+			app.UseMiddleware<AuthorizationMiddleware>()
+			   .UseMiddleware<FederationSemaphoreMiddleware>()
+			   .UseMiddleware<AuthorizedFetchMiddleware>()
+			   .UseMiddleware<InboxValidationMiddleware>()
+			   .UseOutputCache()
+			   .UseMiddleware<BlazorSsrHandoffMiddleware>();
+
+			 return app;
 		}
 	}
 
