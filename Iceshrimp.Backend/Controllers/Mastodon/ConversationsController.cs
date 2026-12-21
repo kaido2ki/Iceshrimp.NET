@@ -46,7 +46,7 @@ public class ConversationsController(
 		                            .Select(p => new Conversation
 		                            {
 			                            Id       = p.ThreadId,
-			                            LastNote = p,
+			                            LastNote = PrecomputeConversationVisibilities(p, user),
 			                            UserIds  = p.VisibleUserIds,
 			                            Unread = db.Notifications.Any(n => n.Note == p &&
 			                                                               n.Notifiee == user &&
@@ -68,7 +68,9 @@ public class ConversationsController(
 
 		var accounts = await userRenderer.RenderManyAsync(users, user).ToListAsync();
 
-		var notes = await noteRenderer.RenderManyAsync(conversations.Select(p => p.LastNote), user, accounts: accounts);
+		var notes =
+			await noteRenderer.RenderManyAsync(conversations.Select(p => p.LastNote.EnforceRenoteReplyVisibility()),
+			                                   user, accounts: accounts);
 
 		return conversations.Select(p => new ConversationEntity
 		{
@@ -79,6 +81,15 @@ public class ConversationsController(
 			                   .DefaultIfEmpty(accounts.First(a => a.Id == user.Id))
 			                   .ToList()
 		});
+	}
+
+	private static Note PrecomputeConversationVisibilities(Note note, User user)
+	{
+		return note.WithPrecomputedVisibilities(note.Reply != null && note.Reply.IsVisibleFor(user),
+		                                        note.Renote != null && note.Renote.IsVisibleFor(user),
+		                                        note.Renote != null
+		                                        && note.Renote.Renote != null
+		                                        && note.Renote.Renote.IsVisibleFor(user));
 	}
 
 	[HttpDelete("{id}")]

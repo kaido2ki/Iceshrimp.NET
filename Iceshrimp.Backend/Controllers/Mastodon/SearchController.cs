@@ -178,7 +178,7 @@ public class SearchController(
 				}
 			}
 
-			return note != null ? [await noteRenderer.RenderAsync(note, user)] : [];
+			return note != null ? [await noteRenderer.RenderAsync(note.EnforceRenoteReplyVisibility(), user)] : [];
 		}
 
 		return await db.Notes
