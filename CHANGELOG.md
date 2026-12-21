@@ -179,7 +179,7 @@
 	- Bite extension number was updated from 1 to 2
 
 ### Attribution
-This release was made possible by project contributors: Kopper, Laura Hausmann, Lilian, Lunya, mkljczk, nicole mikołajczyk, notfire, Oneric, pancakes, Tamara Schmitz & Tournesol
+This release was made possible by project contributors: Kopper, Laura Hausmann, Lilian, Lunya, nicole mikołajczyk, notfire, Oneric, pancakes, Tamara Schmitz & Tournesol
 
 Furthermore, I want to give special thanks to Ugur Celik (ucsurf) for disclosing a vulnerability fixed in this release.
 
