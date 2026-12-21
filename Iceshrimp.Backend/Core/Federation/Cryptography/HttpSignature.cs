@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
@@ -11,7 +12,7 @@ namespace Iceshrimp.Backend.Core.Federation.Cryptography;
 
 public static class HttpSignature
 {
-	public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(5);
+	private static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(5);
 
 	public static async Task<bool> VerifyAsync(
 		HttpRequest request, HttpSignatureHeader signature,
@@ -70,13 +71,12 @@ public static class HttpSignature
 		if (created == null && !datePresent)
 			throw new GracefulException(HttpStatusCode.Forbidden, "Neither date nor (created) are present, refusing");
 
-		var dateCheck = datePresent && DateTime.Now - DateTime.Parse(date!) > MaxClockSkew;
-		var createdCheck = created != null &&
-		                   DateTime.UtcNow - (DateTime.UnixEpoch + TimeSpan.FromSeconds(long.Parse(created))) >
-		                   MaxClockSkew;
+		var dateOrCreated = datePresent
+			? DateTime.Parse(date!, CultureInfo.InvariantCulture).ToUniversalTime()
+			: DateTime.UnixEpoch + TimeSpan.FromSeconds(long.Parse(created!));
 
-		if (dateCheck || createdCheck)
-			throw new GracefulException(HttpStatusCode.Forbidden, "Request signature is too old");
+		if ((DateTime.UtcNow - dateOrCreated).Abs > MaxClockSkew)
+			throw new GracefulException(HttpStatusCode.Forbidden, "Request signature is either too old or too new");
 
 		var expiryCheck = signature.Expires != null &&
 		                  DateTime.UtcNow - (DateTime.UnixEpoch + TimeSpan.FromSeconds(long.Parse(signature.Expires))) >
@@ -211,5 +211,13 @@ public static class HttpSignature
 		public readonly string              KeyId     = keyId;
 		public readonly string?             Opaque    = opaque;
 		public readonly byte[]              Signature = signature;
+	}
+}
+
+file static class TimeSpanExtensions
+{
+	extension(TimeSpan ts)
+	{
+		public TimeSpan Abs => ts < TimeSpan.Zero ? ts.Negate() : ts;
 	}
 }
